@@ -11,7 +11,6 @@ type Project = {
   features: string[];
   proves: string;
   stack: string[];
-  accent: string;
   liveUrl: string;
   githubUrl: string;
   featured?: boolean;
@@ -32,7 +31,6 @@ const projects: Project[] = [
     proves:
       "End to end product building, interface, API, database and deployment, shaped by real outreach workflow knowledge.",
     stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
-    accent: "#38bdf8",
     liveUrl: "https://outreach-tracker-beige.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/outreach-tracker",
     featured: true,
@@ -50,7 +48,6 @@ const projects: Project[] = [
     ],
     proves: "Turning specialist SEO knowledge into a tool a marketing team can actually use every week.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#34d399",
     liveUrl: "https://seo-audit-dashboard-eight.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/seo-audit-dashboard",
     featured: true,
@@ -68,7 +65,6 @@ const projects: Project[] = [
     ],
     proves: "Paid media thinking inside the build, so numbers stay honest and decisions stay clear.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#a78bfa",
     liveUrl: "https://meta-ads-campaign-planner.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/meta-ads-campaign-planner",
     featured: true,
@@ -86,7 +82,6 @@ const projects: Project[] = [
     ],
     proves: "Careful form design and state handling for a service business where trust matters.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#22d3ee",
     liveUrl: "https://clinic-appointment-booking-five.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/clinic-appointment-booking",
   },
@@ -103,7 +98,6 @@ const projects: Project[] = [
     ],
     proves: "Commerce fundamentals done properly, from browsing to a confident checkout.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#fb923c",
     liveUrl: "https://commerce-storefront-gilt.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/commerce-storefront",
   },
@@ -120,7 +114,6 @@ const projects: Project[] = [
     ],
     proves: "Interactive interface craft with state that stays predictable under real use.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#f472b6",
     liveUrl: "https://task-project-board-beta.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/task-project-board",
   },
@@ -137,7 +130,6 @@ const projects: Project[] = [
     ],
     proves: "Data modelling for a real personal workflow, with numbers that guide the next action.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#818cf8",
     liveUrl: "https://job-application-tracker-umber-nine.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/job-application-tracker",
   },
@@ -154,7 +146,6 @@ const projects: Project[] = [
     ],
     proves: "Business document logic with careful maths and a polished output view.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#fbbf24",
     liveUrl: "https://invoice-generator-theta-rose.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/invoice-generator",
   },
@@ -171,7 +162,6 @@ const projects: Project[] = [
     ],
     proves: "Data presentation that stays readable, the same skill behind conversion tracking work.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#2dd4bf",
     liveUrl: "https://analytics-bay-pi.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/analytics-dashboard",
   },
@@ -188,7 +178,6 @@ const projects: Project[] = [
     ],
     proves: "Small tool, complete thinking, validation, storage, analytics and clean feedback.",
     stack: ["React", "TypeScript", "Vite"],
-    accent: "#c084fc",
     liveUrl: "https://short-links-gray.vercel.app",
     githubUrl: "https://github.com/ibrahimkhalilullah0007/url-shortener-analytics",
   },
@@ -305,6 +294,25 @@ export default function App() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  useEffect(() => {
+    const items = Array.from(document.querySelectorAll(".card, .skillCard, .serviceCard, .timelineItem, .contactCard"));
+    if (typeof IntersectionObserver === "undefined") return;
+    items.forEach((item) => item.classList.add("reveal"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("inView");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, [shown]);
 
   const copyEmail = async () => {
     try {
@@ -455,7 +463,7 @@ export default function App() {
             <div className="grid">
               {shown.map((p) => (
                 <article key={p.name} className="card">
-                  <div className="cardTop" style={{ background: `linear-gradient(135deg, ${p.accent}, #0b1226 130%)` }}>
+                  <div className="cardTop">
                     <div className="cardTopRow">
                       <span className="cardCategory">{p.category}</span>
                       {p.featured ? <span className="featuredBadge">Featured</span> : null}
@@ -594,10 +602,7 @@ export default function App() {
             <button className="modalClose" onClick={() => setSelected(null)} aria-label="Close details">
               ×
             </button>
-            <div
-              className="modalTop"
-              style={{ background: `linear-gradient(135deg, ${selected.accent}, #0b1226 130%)` }}
-            >
+            <div className="modalTop">
               <span className="cardCategory">{selected.category}</span>
               <h2>{selected.name}</h2>
             </div>
