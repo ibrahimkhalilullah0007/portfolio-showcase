@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const githubUrl = "https://github.com/ibrahimkhalilullah0007";
 const linkedinUrl = "https://www.linkedin.com/in/ibrahim-khalil-ullah/";
@@ -272,28 +272,108 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
+  const [activeSection, setActiveSection] = useState("projects");
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   const shown = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return projects.filter((p) => {
-      const inCategory = category === "All projects" || p.category === category;
-      const inSearch =
-        query === "" ||
-        p.name.toLowerCase().includes(query) ||
-        p.summary.toLowerCase().includes(query) ||
-        p.category.toLowerCase().includes(query) ||
-        p.stack.join(" ").toLowerCase().includes(query);
-      return inCategory && inSearch;
-    });
+    return [...projects]
+      .sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false))
+      .filter((p) => {
+        const inCategory = category === "All projects" || p.category === category;
+        const inSearch =
+          query === "" ||
+          p.name.toLowerCase().includes(query) ||
+          p.summary.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.stack.join(" ").toLowerCase().includes(query);
+        return inCategory && inSearch;
+      });
   }, [category, search]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") {
+        setSelected(null);
+        window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  useEffect(() => {
+    const ids = ["skills", "explore", "projects", "experience", "services", "contact"];
+    const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+    if (typeof IntersectionObserver === "undefined" || sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target !== null &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (typing || selected !== null || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === "/") {
+        event.preventDefault();
+        document.getElementById("projectSearch")?.focus();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
+
+  useEffect(() => {
+    if (selected === null) return;
+    const modal = modalRef.current;
+    const closeButton = modal?.querySelector<HTMLElement>(".modalClose");
+    closeButton?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Tab" || modal === null) return;
+      const focusable = Array.from(modal.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")).filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   useEffect(() => {
     const items = Array.from(document.querySelectorAll(".card, .skillCard, .serviceCard, .timelineItem, .contactCard"));
@@ -318,14 +398,39 @@ export default function App() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+      setCopyFailed(false);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
       setCopied(false);
+      setCopyFailed(true);
     }
   };
 
+  const openDetails = (project: Project, trigger: HTMLElement) => {
+    lastFocusedRef.current = trigger;
+    setSelected(project);
+  };
+
+  const closeDetails = () => {
+    setSelected(null);
+    window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
+  };
+
+  const clearFilters = () => {
+    setCategory("All projects");
+    setSearch("");
+  };
+
+  const filtersActive = category !== "All projects" || search.trim() !== "";
+
   return (
     <div className="page">
+      <a className="skipLink" href="#projects">
+        Skip to projects
+      </a>
+      <div className="scrollProgress" aria-hidden="true">
+        <span style={{ width: scrollProgress + "%" }} />
+      </div>
       <nav className="nav" aria-label="Main navigation">
         <a className="brand" href="#top">
           <span className="brandMark" aria-hidden="true">
@@ -334,11 +439,23 @@ export default function App() {
           <span>Ibrahim Khalil Ullah</span>
         </a>
         <div className="navLinks">
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#services">What I bring</a>
-          <a className="navCta" href="#contact">
+          {[
+            ["skills", "Skills"],
+            ["explore", "How to explore"],
+            ["projects", "Projects"],
+            ["experience", "Experience"],
+            ["services", "What I bring"],
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              href={"#" + id}
+              className={activeSection === id ? "active" : ""}
+              aria-current={activeSection === id ? "true" : undefined}
+            >
+              {label}
+            </a>
+          ))}
+          <a className="navCta" href="#contact" aria-current={activeSection === "contact" ? "true" : undefined}>
             Contact
           </a>
         </div>
@@ -422,6 +539,51 @@ export default function App() {
           </div>
         </section>
 
+        <section id="explore" className="section explore">
+          <p className="eyebrow">For employers</p>
+          <h2>How to explore this showcase</h2>
+          <p className="sectionLead">
+            Five quick steps take you from a first look to the code behind the work, so you can judge the craft for
+            yourself.
+          </p>
+          <ol className="exploreSteps">
+            <li>
+              <h3>Start with the projects</h3>
+              <p>
+                Use the category chips or the search box just below to narrow ten live projects to the kind of work you
+                are hiring for.
+              </p>
+            </li>
+            <li>
+              <h3>Open a live demo</h3>
+              <p>
+                Choose Live demo on any card and try the working product in a new tab. Every project uses clearly
+                labelled sample data.
+              </p>
+            </li>
+            <li>
+              <h3>Read the code</h3>
+              <p>Choose View code to open the repository and see how the project is structured and typed.</p>
+            </li>
+            <li>
+              <h3>Check the details</h3>
+              <p>
+                Choose Details for the key features, the stack and what that project proves, without leaving this page.
+              </p>
+            </li>
+            <li>
+              <h3>Meet the person behind it</h3>
+              <p>
+                Read the experience timeline, then use the contact section to copy the email address or open LinkedIn
+                and GitHub.
+              </p>
+            </li>
+          </ol>
+          <a className="primaryButton exploreCta" href="#projects">
+            Explore the projects
+          </a>
+        </section>
+
         <section id="projects" className="section">
           <p className="eyebrow">Featured work</p>
           <h2>Ten working projects, every one live</h2>
@@ -431,12 +593,12 @@ export default function App() {
           </p>
 
           <div className="toolbar">
-            <div className="chips" role="tablist" aria-label="Project categories">
+            <div className="chips" role="group" aria-label="Project categories">
               {categories.map((c) => (
                 <button
                   key={c}
-                  role="tab"
-                  aria-selected={category === c}
+                  type="button"
+                  aria-pressed={category === c}
                   className={category === c ? "chip active" : "chip"}
                   onClick={() => setCategory(c)}
                 >
@@ -445,6 +607,7 @@ export default function App() {
               ))}
             </div>
             <input
+              id="projectSearch"
               className="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -453,12 +616,25 @@ export default function App() {
             />
           </div>
 
-          <p className="resultCount" aria-live="polite">
-            Showing {shown.length} of {projects.length} projects
-          </p>
+          <div className="resultRow">
+            <p className="resultCount" aria-live="polite">
+              Showing {shown.length} of {projects.length} projects, featured projects first. Press <kbd>/</kbd> to
+              search.
+            </p>
+            {filtersActive && (
+              <button type="button" className="clearFilters" onClick={clearFilters}>
+                Clear search and filters
+              </button>
+            )}
+          </div>
 
           {shown.length === 0 ? (
-            <p className="empty">No projects match this search. Try a different word or category.</p>
+            <div className="empty">
+              <p>No projects match this search. Try a different word or category, or start again with every project.</p>
+              <button type="button" className="primaryButton small" onClick={clearFilters}>
+                Show all projects
+              </button>
+            </div>
           ) : (
             <div className="grid">
               {shown.map((p) => (
@@ -489,7 +665,11 @@ export default function App() {
                       <a className="ghostButton small" href={p.githubUrl} target="_blank" rel="noreferrer">
                         View code
                       </a>
-                      <button className="detailButton" onClick={() => setSelected(p)}>
+                      <button
+                        type="button"
+                        className="detailButton"
+                        onClick={(event) => openDetails(p, event.currentTarget)}
+                      >
                         Details
                       </button>
                     </div>
@@ -551,10 +731,17 @@ export default function App() {
                 <a className="primaryButton small" href={`mailto:${email}`}>
                   Write an email
                 </a>
-                <button className="ghostButton small" onClick={copyEmail}>
+                <button type="button" className="ghostButton small" onClick={copyEmail}>
                   {copied ? "Copied" : "Copy email"}
                 </button>
               </div>
+              <p className="copyStatus" role="status" aria-live="polite">
+                {copied
+                  ? "Email address copied. Paste it wherever you write your message."
+                  : copyFailed
+                    ? "Copy was blocked by the browser. Select the email address above and copy it manually."
+                    : ""}
+              </p>
             </div>
             <a className="contactCard linkCard" href={linkedinUrl} target="_blank" rel="noreferrer">
               <span>LinkedIn</span>
@@ -578,6 +765,9 @@ export default function App() {
       <footer className="footer">
         <p>Ibrahim Khalil Ullah, Full Stack Developer and SEO Specialist.</p>
         <p>
+          <a href="#top">Back to top</a>
+        </p>
+        <p>
           <a href="#projects">Projects</a>
           <span aria-hidden="true"> · </span>
           <a href={githubUrl} target="_blank" rel="noreferrer">
@@ -591,15 +781,16 @@ export default function App() {
       </footer>
 
       {selected ? (
-        <div className="modalBackdrop" role="presentation" onClick={() => setSelected(null)}>
+        <div className="modalBackdrop" role="presentation" onClick={closeDetails}>
           <div
+            ref={modalRef}
             className="modal"
             role="dialog"
             aria-modal="true"
             aria-label={`${selected.name} details`}
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="modalClose" onClick={() => setSelected(null)} aria-label="Close details">
+            <button type="button" className="modalClose" onClick={closeDetails} aria-label="Close details">
               ×
             </button>
             <div className="modalTop">
