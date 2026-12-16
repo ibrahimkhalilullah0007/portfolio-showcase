@@ -2,6 +2,19 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { articles, type Article } from "./articles";
+import { ConsentBanner } from "./components";
+import type { Segment } from "./content";
+import {
+  ArticlePage,
+  BlogIndexPage,
+  CategoryPage,
+  LandingPage,
+  NotFoundPage,
+  PillarPage,
+  StartPage,
+  TopicPage,
+} from "./pages";
+import { captureAttribution, track } from "./analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -740,7 +753,7 @@ function IllustrativeDashboard({ kind, title }: { kind: string; title: string })
   );
 }
 
-export default function App() {
+function HomePage() {
   const [lens, setLens] = useState<Lens>("all");
   const [category, setCategory] = useState("All categories");
   const [search, setSearch] = useState("");
@@ -778,6 +791,11 @@ export default function App() {
 
   const activeVisibility = visibility.find((item) => item.id === visibilityTab) ?? visibility[0];
   const activeLens = lensOptions.find((item) => item.id === lens) ?? lensOptions[0];
+
+  useEffect(() => {
+    captureAttribution();
+    track("page_view", { segment: "home" });
+  }, []);
 
   useEffect(() => {
     const ids = [
@@ -1007,11 +1025,6 @@ export default function App() {
     setSelected(project);
   };
 
-  const openArticleReader = (article: Article, trigger: HTMLElement) => {
-    lastFocusedRef.current = trigger;
-    setOpenArticle(article);
-  };
-
   const closeArticleReader = () => {
     setOpenArticle(null);
     window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
@@ -1066,8 +1079,9 @@ export default function App() {
               {label}
             </a>
           ))}
-          <a className="navCta" href="#contact" aria-current={activeSection === "contact" ? "true" : undefined}>
-            Contact
+          <a href="/blog">Blog</a>
+          <a className="navCta" href="/start">
+            Start a project
           </a>
         </div>
       </nav>
@@ -1096,8 +1110,8 @@ export default function App() {
               <a className="primaryButton" href="#projects">
                 View 11 live projects
               </a>
-              <a className="quietButton" href="#contact">
-                Contact me
+              <a className="quietButton" href="/start">
+                Start a project
               </a>
             </div>
             <dl className="heroStats" aria-label="Proof points">
@@ -1446,13 +1460,9 @@ export default function App() {
                     ))}
                   </div>
                   <div className="articleActions">
-                    <button
-                      type="button"
-                      className="primaryButton small"
-                      onClick={(event) => openArticleReader(article, event.currentTarget)}
-                    >
+                    <a className="primaryButton small" href={"/blog/" + article.categorySlug + "/" + article.id}>
                       Read the article
-                    </button>
+                    </a>
                     <a className="quietButton small" href={article.mediumUrl} target="_blank" rel="noopener noreferrer">
                       Read on Medium
                     </a>
@@ -1818,7 +1828,8 @@ export default function App() {
 
       <footer className="footer">
         <p>
-          <strong>Ibrahim Khalil Ullah</strong> · Full stack engineer and SEO specialist · Cumilla, Bangladesh
+          <strong>Ibrahim Khalil Ullah</strong> · Full stack engineer and SEO specialist · Bramonpara, Cumilla,
+          Bangladesh 3500 · +8801728057536 · ibrahimkhalilullah9161@gmail.com
         </p>
         <nav aria-label="Footer navigation">
           <a href="#top">Back to top</a>
@@ -1828,6 +1839,9 @@ export default function App() {
           <a href="#projects">Projects</a>
           <a href="#video">Video</a>
           <a href="#faq">Questions</a>
+          <a href="/blog">Blog</a>
+          <a href="/services/seo-aio-aeo-geo">SEO services</a>
+          <a href="/start">Start a project</a>
           <a href="#contact">Contact</a>
           <a href={githubUrl} target="_blank" rel="noreferrer">
             GitHub
@@ -1840,6 +1854,8 @@ export default function App() {
           Portfolio projects built in December 2026 with sample data labelled as sample. No client results are claimed.
         </p>
       </footer>
+
+      <ConsentBanner />
 
       {openArticle ? (
         <div className="modalBackdrop" role="presentation" onClick={closeArticleReader}>
@@ -1918,4 +1934,30 @@ export default function App() {
       ) : null}
     </div>
   );
+}
+
+const segmentValues: Segment[] = [
+  "seo-aio-aeo-geo",
+  "meta-ads",
+  "full-stack-development",
+  "video-ad-creative",
+  "other",
+];
+
+export default function App() {
+  const path = window.location.pathname.replace(/\/$/, "") || "/";
+  const parts = path.split("/").filter(Boolean);
+
+  if (path === "/") return <HomePage />;
+  if (path === "/blog") return <BlogIndexPage />;
+  if (parts[0] === "blog" && parts[1] === "topic" && parts[2]) return <TopicPage slug={parts[2]} />;
+  if (parts[0] === "blog" && parts.length === 2) return <CategoryPage slug={parts[1]} />;
+  if (parts[0] === "blog" && parts.length === 3) return <ArticlePage categorySlug={parts[1]} articleId={parts[2]} />;
+  if (parts[0] === "services" && parts[1]) return <PillarPage slug={parts[1]} />;
+  if (parts[0] === "landing" && parts[1]) return <LandingPage slug={parts[1]} />;
+  if (path === "/start") {
+    const requested = new URLSearchParams(window.location.search).get("segment") as Segment | null;
+    return <StartPage segment={requested && segmentValues.includes(requested) ? requested : undefined} />;
+  }
+  return <NotFoundPage />;
 }

@@ -54,3 +54,15 @@ Every project shown here is a portfolio project built in December 2026 with samp
 1. Presenting technical and marketing work clearly for a busy decision maker.
 2. Building a responsive, accessible, interactive page with real states and no dead controls.
 3. Keeping every claim honest, with dates visible and sample data labelled.
+
+## Blog, funnel and analytics system
+
+Added 16 December 2026 on the owner request.
+
+1. Blog at `/blog` with five categories, eleven topic clusters and article pages for the three research pieces, breadcrumbs and Article schema included.
+2. Pillar pages at `/services/seo-aio-aeo-geo`, `/services/meta-ads` and `/services/full-stack-development`, each linking its topic cluster, research and the funnel.
+3. Segment landing pages under `/landing/` built for Google Ads and Meta Ads relevance, one conversion action, proof beside the form, segment preset.
+4. Lead funnel at `/start`: segment, goal and timeline, budget and contact, progress shown, inline errors, success state with next steps. Leads send through `/api/lead` when a free Resend key is set, otherwise one tap email and WhatsApp sending with the message written.
+5. Analytics through Google Tag Manager as the single container, GA4 and Meta Pixel as tags inside it, Microsoft Clarity direct, consent before anything loads. Events: page_view, view_content, form_start, form_step, generate_lead, contact_click, with segment and UTM and click ID attribution.
+6. Setup steps live in `ANALYTICS-SETUP.md`. Keyword, topic and customer journey mapping lives in `KEYWORD-TOPIC-MAP.md`. Environment names live in `.env.example`.
+7. Quality checks: `npm run lint`, `npm run format:check`, `npm test`, `npm run build`.
