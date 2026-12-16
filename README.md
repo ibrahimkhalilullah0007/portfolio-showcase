@@ -38,7 +38,8 @@ Every project shown here is a portfolio project built in December 2026 with samp
 
 1. React with TypeScript and Vite.
 2. Plain CSS written in code, Playfair Display for headings and Inter for body text, responsive from desktop to mobile, with reduced motion respected.
-3. ESLint and Prettier for code quality, with TypeScript checking and a production build.
+3. GSAP with ScrollTrigger for the hero entrance, portrait tilt, section heading reveals, journey and tab transitions and gentle video frame motion, all disabled when reduced motion is preferred. The hero portrait carries no overlay text at any width, caption and availability sit below the photo in normal flow.
+4. ESLint and Prettier for code quality, with TypeScript checking and a production build.
 
 ## How to run it
 

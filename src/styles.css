@@ -394,8 +394,10 @@ button:disabled {
   background: var(--charcoalSoft);
   border: 1px solid rgba(199, 158, 74, 0.4);
   border-radius: 28px;
-  padding: 18px;
+  padding: 22px 22px 8px;
   box-shadow: var(--shadow);
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .portraitFrame img {
@@ -403,11 +405,12 @@ button:disabled {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
+  object-position: center 16%;
   border-radius: 20px;
 }
 
 .portraitCaption {
-  margin: 16px 4px 4px;
+  margin: 20px 4px 14px;
   text-align: center;
   color: var(--creamSoft);
   font-weight: 600;

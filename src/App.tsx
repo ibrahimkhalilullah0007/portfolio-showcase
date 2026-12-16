@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const githubUrl = "https://github.com/ibrahimkhalilullah0007";
 const linkedinUrl = "https://www.linkedin.com/in/ibrahim-khalil-ullah/";
@@ -153,7 +157,7 @@ const projects: Project[] = [
       "A tracker for job applications with a six stage pipeline, next steps, search, filters and simple conversion statistics.",
     features: [
       "Six stage pipeline from applied to offer",
-      "Next stage tracking for every application",
+      "Next step tracking for every application",
       "Search and status filters",
       "Conversion statistics cards",
     ],
@@ -486,6 +490,7 @@ export default function App() {
   const [visibilityTab, setVisibilityTab] = useState("seo");
   const [skillTab, setSkillTab] = useState(0);
   const modalRef = useRef<HTMLDivElement | null>(null);
+  const portraitRef = useRef<HTMLDivElement | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   const shown = useMemo(() => {
@@ -600,6 +605,74 @@ export default function App() {
     return () => observer.disconnect();
   }, [shown, lens]);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      const heroTimeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+      heroTimeline
+        .from(".heroText > *", { y: 34, autoAlpha: 0, duration: 0.9, stagger: 0.11 })
+        .from(".portraitFrame", { y: 44, autoAlpha: 0, scale: 0.97, duration: 1.05, ease: "power3.out" }, "-=0.65")
+        .from(".availabilityChip, .heroChips span", { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.09 }, "-=0.55")
+        .from(".scrollCue", { autoAlpha: 0, duration: 0.6 }, "-=0.3");
+
+      gsap.to(".heroAura", { rotate: 360, duration: 90, repeat: -1, ease: "none" });
+      gsap.to(".phoneFrame", {
+        y: -10,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        stagger: 0.45,
+        scrollTrigger: { trigger: ".phoneFrames", start: "top 85%" },
+      });
+      gsap.utils.toArray<HTMLElement>(".section h2").forEach((heading) => {
+        gsap.from(heading, {
+          y: 30,
+          autoAlpha: 0,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: { trigger: heading, start: "top 88%" },
+        });
+      });
+    });
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(".journeyCard", { y: 22, autoAlpha: 0.35 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out" });
+    gsap.fromTo(".journeyStep.active .journeyDot", { scale: 1.35 }, { scale: 1, duration: 0.5, ease: "back.out(2.2)" });
+  }, [journeyStep]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(
+      ".visibilityCard",
+      { y: 20, autoAlpha: 0.3 },
+      { y: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out" },
+    );
+  }, [visibilityTab]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(".skillPanel", { y: 16, autoAlpha: 0.35 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" });
+  }, [skillTab]);
+
+  const tiltPortrait = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const frame = portraitRef.current;
+    if (frame === null) return;
+    const rect = frame.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    gsap.to(frame, { rotateY: x * 7, rotateX: y * -7, transformPerspective: 900, duration: 0.5, ease: "power2.out" });
+  };
+
+  const resetPortrait = () => {
+    if (portraitRef.current === null) return;
+    gsap.to(portraitRef.current, { rotateY: 0, rotateX: 0, duration: 0.7, ease: "power3.out" });
+  };
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
@@ -712,7 +785,7 @@ export default function App() {
             </dl>
           </div>
           <div className="heroPortrait">
-            <div className="portraitFrame">
+            <div className="portraitFrame" ref={portraitRef} onMouseMove={tiltPortrait} onMouseLeave={resetPortrait}>
               <img
                 src="/avatar.jpg"
                 alt="Portrait of Ibrahim Khalil Ullah, full stack developer and SEO specialist"
