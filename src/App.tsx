@@ -293,6 +293,7 @@ const visibility = [
 const journey = [
   {
     title: "Awareness",
+    intentType: "Informational intent",
     intent: "Informational intent. The customer has a problem and searches for answers, not brands yet.",
     content: "Guides, explainers and answer first articles that name the problem clearly.",
     action:
@@ -300,6 +301,7 @@ const journey = [
   },
   {
     title: "Consideration",
+    intentType: "Commercial intent",
     intent: "Commercial investigation intent. The customer compares options, prices and proof.",
     content: "Comparison pages, service pages, case style proof and clear topic clusters.",
     action:
@@ -307,6 +309,7 @@ const journey = [
   },
   {
     title: "Decision",
+    intentType: "Transactional intent",
     intent: "Transactional intent. The customer is ready to buy, book or contact, and wants the fastest safe route.",
     content: "Product and booking pages with clear pricing, trust signals and one main action.",
     action:
@@ -314,6 +317,7 @@ const journey = [
   },
   {
     title: "Retention",
+    intentType: "Navigational intent",
     intent: "Navigational and loyalty intent. The customer returns, searches the brand by name and recommends it.",
     content: "Help content, updates, reviews and community proof that reward returning visitors.",
     action:
@@ -452,6 +456,67 @@ const timeline = [
     role: "B.Sc. Computer Science and Engineering",
     place: "Britannia University",
     detail: "A computer science foundation under the marketing years, now back at the centre of the work.",
+  },
+];
+
+const intentPaths = [
+  {
+    intent: "Informational intent",
+    title: "Learn first",
+    who: "For marketing teams and founders who want to understand how search visibility works now, before they hire anyone.",
+    links: [
+      ["#research", "Read the December 2026 research"],
+      ["#visibility", "See SEO, AIO, AEO and GEO explained"],
+      ["#journey", "Walk the customer journey by intent"],
+    ],
+  },
+  {
+    intent: "Navigational intent",
+    title: "Verify the person",
+    who: "For hiring managers checking whether Ibrahim Khalil Ullah can build, rank and report, with proof they can open.",
+    links: [
+      ["#projects", "Open the eleven live projects"],
+      ["#experience", "Check dated roles since 2020"],
+      ["#skills", "Review skills and certificates"],
+    ],
+  },
+  {
+    intent: "Transactional intent",
+    title: "Start the work",
+    who: "For founders and teams ready to talk about a role, a product or a growth problem that needs an owner.",
+    links: [
+      ["#marketing", "Inspect the marketing case studies"],
+      ["#video", "See the video creative craft"],
+      ["#contact", "Contact Ibrahim Khalil Ullah"],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    question: "Who is Ibrahim Khalil Ullah?",
+    answer:
+      "Ibrahim Khalil Ullah is a full stack engineer and SEO specialist based in Cumilla, Bangladesh. He builds complete web products with Next.js, TypeScript, React, Node.js and MongoDB, and he helps those products get found across SEO, AIO, AEO, GEO and Meta Ads.",
+  },
+  {
+    question: "Where is Ibrahim Khalil Ullah based, and who does he work with?",
+    answer:
+      "He is based in Bangladesh and works remotely with clients and teams across 26 countries, including the US and Canada. He currently works part time as an SEO Specialist at WishCare.",
+  },
+  {
+    question: "What services does Ibrahim Khalil Ullah offer?",
+    answer:
+      "Full stack web development, technical SEO, AIO, AEO and GEO, outreach link building, Meta Ads and Google Ads, and Bengali video ad creative for healthcare brands. Every claim on this page links to live projects, public code or dated roles.",
+  },
+  {
+    question: "What proof can a hiring manager inspect?",
+    answer:
+      "Eleven live projects with public code on GitHub, three research articles from December 2026, eight certificates, and a dated experience timeline from September 2020 to the present. Sample data is labelled as sample, and no client results are claimed.",
+  },
+  {
+    question: "How fast does Ibrahim Khalil Ullah reply?",
+    answer:
+      "Available 24/7, I reply to messages quickly, at any time. The fastest route is email at ibrahimkhalilullah9161@gmail.com or a message on LinkedIn.",
   },
 ];
 
@@ -716,6 +781,7 @@ export default function App() {
 
   useEffect(() => {
     const ids = [
+      "paths",
       "journey",
       "visibility",
       "marketing",
@@ -724,6 +790,7 @@ export default function App() {
       "video",
       "experience",
       "skills",
+      "faq",
       "contact",
     ];
     const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
@@ -964,7 +1031,7 @@ export default function App() {
   const filtersActive = lens !== "all" || category !== "All categories" || search.trim() !== "";
 
   const navItems: [string, string][] = [
-    ["journey", "Journey"],
+    ["paths", "Paths"],
     ["visibility", "Visibility"],
     ["marketing", "Marketing"],
     ["research", "Research"],
@@ -1052,9 +1119,11 @@ export default function App() {
             <div className="portraitFrame" ref={portraitRef} onMouseMove={tiltPortrait} onMouseLeave={resetPortrait}>
               <img
                 src="/avatar.jpg"
-                alt="Portrait of Ibrahim Khalil Ullah, full stack developer and SEO specialist"
+                alt="Portrait of Ibrahim Khalil Ullah, full stack engineer and SEO specialist"
                 width="560"
                 height="560"
+                loading="eager"
+                decoding="async"
               />
               <p className="portraitCaption">Calm confidence, clear proof, fast replies.</p>
             </div>
@@ -1069,12 +1138,47 @@ export default function App() {
             </div>
           </div>
         </div>
-        <a className="scrollCue" href="#journey">
-          <span aria-hidden="true">↓</span> Start the journey
+        <a className="scrollCue" href="#paths">
+          <span aria-hidden="true">↓</span> Choose your path
         </a>
       </header>
 
       <main>
+        <section id="paths" className="section lightSection" aria-labelledby="pathsTitle">
+          <div className="sectionInner">
+            <p className="eyebrow">Intent wise navigation</p>
+            <h2 id="pathsTitle">Find the right proof for your intent</h2>
+            <p className="sectionLead">
+              Every visitor arrives with an intent. Some want to learn, some want to verify a person, and some are ready
+              to start. This page is organised the same way I organise SEO work for clients, so hiring managers,
+              founders and marketing teams each reach the right evidence in one tap.
+            </p>
+            <div className="intentGrid">
+              {intentPaths.map((path, index) => (
+                <article key={path.intent} className="intentCard revealTarget">
+                  <p className="intentStep" aria-hidden="true">
+                    {index + 1}
+                  </p>
+                  <p className="cardCategory">{path.intent}</p>
+                  <h3>{path.title}</h3>
+                  <p>{path.who}</p>
+                  <ul className="intentLinks">
+                    {path.links.map(([href, label]) => (
+                      <li key={href}>
+                        <a href={href}>{label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <p className="intentFlow">
+              The content journey follows the same order: informational research builds trust, navigational proof
+              verifies the person, and transactional contact turns a convinced visitor into a conversation.
+            </p>
+          </div>
+        </section>
+
         <section id="journey" className="section creamSection" aria-labelledby="journeyTitle">
           <div className="sectionInner">
             <p className="eyebrow">Customer journey</p>
@@ -1106,7 +1210,7 @@ export default function App() {
             </div>
             <article className="journeyCard revealTarget" aria-live="polite">
               <p className="journeyCount">
-                Stage {journeyStep + 1} of {journey.length}
+                Stage {journeyStep + 1} of {journey.length} · {journey[journeyStep].intentType}
               </p>
               <h3>{journey[journeyStep].title}</h3>
               <p>
@@ -1320,9 +1424,9 @@ export default function App() {
             <p className="eyebrow">Research and writing</p>
             <h2 id="researchTitle">Market research, written from the work</h2>
             <p className="sectionLead">
-              Three research style articles from December 2026 on where search and paid social are rising, where they
-              are falling, and where the work moves next. Evidence is cited, outlook is labelled, and each article reads
-              in full right here.
+              Three research style articles by Ibrahim Khalil Ullah from December 2026 on where search and paid social
+              are rising, where they are falling, and where the work moves next. Evidence is cited, outlook is labelled,
+              and each article reads in full right here, written for marketing teams and founders planning 2027.
             </p>
             <div className="articleGrid">
               {articles.map((article, index) => (
@@ -1358,8 +1462,9 @@ export default function App() {
             <p className="eyebrow">Featured work</p>
             <h2 id="projectsTitle">Eleven working projects, every one live</h2>
             <p className="sectionLead">
-              Portfolio projects built in December 2026 with sample data, presented honestly and built properly. Open
-              any live demo, read the code, and judge the craft for yourself.
+              Portfolio projects built by Ibrahim Khalil Ullah in December 2026 with sample data, presented honestly and
+              built properly for hiring managers who judge by working software. Open any live demo, read the code, and
+              judge the craft for yourself.
             </p>
 
             <div className="lensBar" role="group" aria-label="Choose how to view the work">
@@ -1627,6 +1732,35 @@ export default function App() {
           </div>
         </section>
 
+        <section id="faq" className="section creamSection" aria-labelledby="faqTitle">
+          <div className="sectionInner">
+            <p className="eyebrow">Questions and answers</p>
+            <h2 id="faqTitle">Clear answers, before you ask</h2>
+            <p className="sectionLead">
+              The questions hiring managers, founders and marketing teams ask first about Ibrahim Khalil Ullah, answered
+              plainly with the same facts used across this site, LinkedIn and GitHub.
+            </p>
+            <div className="faqGrid">
+              {faqs.map((item) => (
+                <article key={item.question} className="faqCard revealTarget">
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </article>
+              ))}
+              <article className="faqCard faqCta revealTarget">
+                <h3>Still deciding?</h3>
+                <p>
+                  Open one live project, read one article, then send one message. The proof does the talking, and the
+                  reply comes quickly.
+                </p>
+                <a className="primaryButton small" href="#contact">
+                  Go to contact
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section id="contact" className="section contactSection" aria-labelledby="contactTitle">
           <div className="sectionInner">
             <p className="eyebrowGold">Contact</p>
@@ -1678,14 +1812,17 @@ export default function App() {
 
       <footer className="footer">
         <p>
-          <strong>Ibrahim Khalil Ullah</strong> · Full stack developer and SEO specialist · Cumilla, Bangladesh
+          <strong>Ibrahim Khalil Ullah</strong> · Full stack engineer and SEO specialist · Cumilla, Bangladesh
         </p>
         <nav aria-label="Footer navigation">
           <a href="#top">Back to top</a>
+          <a href="#paths">Paths</a>
           <a href="#marketing">Marketing</a>
           <a href="#research">Research</a>
           <a href="#projects">Projects</a>
           <a href="#video">Video</a>
+          <a href="#faq">Questions</a>
+          <a href="#contact">Contact</a>
           <a href={githubUrl} target="_blank" rel="noreferrer">
             GitHub
           </a>

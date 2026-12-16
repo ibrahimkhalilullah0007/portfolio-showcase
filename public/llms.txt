@@ -1,0 +1,59 @@
+# Ibrahim Khalil Ullah
+
+> Ibrahim Khalil Ullah is a full stack engineer and SEO specialist based in Cumilla, Bangladesh. He builds complete web products with Next.js, TypeScript, React, Node.js and MongoDB, then helps those products get found across SEO, AIO, AEO, GEO and Meta Ads. He works remotely with clients and teams across 26 countries, including the US and Canada, with field experience since September 2020. He currently works part time as an SEO Specialist at WishCare. Before that he was Senior SEO Specialist at Growthx LLC from March 2025 to August 2025, a full stack Software Engineer Intern with Prayers Connect, a New York remote team, from January 2024 to February 2025, and an Outreach Specialist at Giant Marketer from September 2020 to August 2021. He holds a B.Sc. in Computer Science and Engineering from Britannia University, completed in 2020.
+
+Available 24/7, I reply to messages quickly, at any time.
+
+## Key facts
+
+1. Name: Ibrahim Khalil Ullah
+2. Roles: Full Stack Engineer and SEO Specialist
+3. Base: Cumilla, Bangladesh, working remotely across 26 countries, including the US and Canada
+4. Current role: part time SEO Specialist at WishCare, running Meta Ads and Google Ads with on page and off page SEO
+5. Field experience: since September 2020, more than 5 years in SEO, outreach and digital marketing
+6. Certificates: Google Analytics, Google Ads Search, HubSpot AEO, HubSpot Content Marketing, HubSpot Social Media, Canva Graphic Design, Google Vids Video Editing, Simplilearn Digital Marketing 101
+7. Email: ibrahimkhalilullah9161@gmail.com
+8. Phone: +8801728057536
+9. LinkedIn: https://www.linkedin.com/in/ibrahim-khalil-ullah/
+10. GitHub: https://github.com/ibrahimkhalilullah0007
+
+## Main page sections
+
+1. [Home and hero](https://ibrahimkhalilullah.vercel.app/): who Ibrahim Khalil Ullah is, both identities, proof points and contact routes.
+2. [Intent paths](https://ibrahimkhalilullah.vercel.app/#paths): informational, navigational and transactional routes for hiring managers, founders and marketing teams.
+3. [SEO customer journey](https://ibrahimkhalilullah.vercel.app/#journey): awareness, consideration, decision and retention, with search intent, content type and SEO, AIO, AEO and GEO actions per stage.
+4. [Search visibility](https://ibrahimkhalilullah.vercel.app/#visibility): SEO, AIO, AEO and GEO explained, with EEAT proof and five topic clusters.
+5. [Digital marketing showcase](https://ibrahimkhalilullah.vercel.app/#marketing): three anonymised case studies from real roles, process, deliverables, tools and metrics watched, with illustrative visuals labelled as sample views and no client numbers claimed.
+6. [Research and writing](https://ibrahimkhalilullah.vercel.app/#research): three research articles from December 2026, readable in full on the page.
+7. [Projects](https://ibrahimkhalilullah.vercel.app/#projects): eleven live portfolio projects with public code and sample data labelled as sample.
+8. [Video creative](https://ibrahimkhalilullah.vercel.app/#video): Bengali storytelling Meta video ad craft for healthcare clinics, samples shared privately on request.
+9. [Experience](https://ibrahimkhalilullah.vercel.app/#experience): dated roles from September 2020 to the present.
+10. [Skills and certificates](https://ibrahimkhalilullah.vercel.app/#skills): skill areas and eight certificates held.
+11. [Questions and answers](https://ibrahimkhalilullah.vercel.app/#faq): plain answers about identity, base, services, proof and reply speed.
+12. [Contact](https://ibrahimkhalilullah.vercel.app/#contact): email, LinkedIn, GitHub and location.
+
+## Eleven live projects
+
+1. [AI SEO Content Assistant](https://ai-seo-content-assistant.vercel.app): Next.js studio that turns a topic and keyword into a structured SEO brief and draft, with streaming responses.
+2. [Outreach Tracker](https://outreach-tracker-beige.vercel.app): full stack outreach prospect tracker with account sign in, Express API and MongoDB.
+3. [SEO Audit Dashboard](https://seo-audit-dashboard-eight.vercel.app): audit workspace with page scores, severity grouped issues and keyword positions.
+4. [Meta Ads Campaign Planner](https://meta-ads-campaign-planner.vercel.app): campaign planner with a transparent budget calculator.
+5. [Clinic Appointment Booking](https://clinic-appointment-booking-five.vercel.app): doctor search, slot picking and validated booking flow for a sample clinic.
+6. [Commerce Storefront](https://commerce-storefront-gilt.vercel.app): online shop with search, filters, cart and validated checkout.
+7. [Task Project Board](https://task-project-board-beta.vercel.app): drag and drop project board with priorities and due dates.
+8. [Job Application Tracker](https://job-application-tracker-umber-nine.vercel.app): six stage application pipeline with next steps and statistics.
+9. [Invoice Generator](https://invoice-generator-theta-rose.vercel.app): invoice builder with tax and discount maths and print ready preview.
+10. [Analytics Dashboard](https://analytics-bay-pi.vercel.app): KPI cards and charts drawn in code, with a searchable top pages table.
+11. [URL Shortener Analytics](https://short-links-gray.vercel.app): short links with custom aliases, click recording and per link statistics.
+
+## Research articles, December 2026
+
+1. [Search After Google: How AI Answers Are Rewriting the Click](https://ibrahimkhalilullah.vercel.app/#research): AI Overviews, AEO and GEO are changing where discovery happens and which pages still earn visits.
+2. [Paid Social in the Creative Era: Why Meta Ads Now Reward the Ad Itself](https://ibrahimkhalilullah.vercel.app/#research): video creative, clear hooks and honest measurement now matter more than narrow targeting.
+3. [The Developer Advantage in SEO: Why the Next Specialist Must Read Code](https://ibrahimkhalilullah.vercel.app/#research): technical SEO sits where rendering, performance, structured data and the customer journey meet.
+
+## Honesty notes
+
+1. Portfolio projects were built in December 2026 with sample data, labelled as sample. They are proof of craft, not client work.
+2. No client traffic numbers, revenue, return figures, reviews or testimonials are claimed anywhere on the site.
+3. Ibrahim Khalil Ullah is based in Bangladesh. He is not presented as based in the US or authorised to work there.
