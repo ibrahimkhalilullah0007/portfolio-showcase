@@ -13,6 +13,8 @@ type LeadBody = {
   phone?: string;
   website?: string;
   message?: string;
+  lead_id?: string;
+  submitted_at?: string;
   attribution?: Record<string, string>;
 };
 
@@ -56,6 +58,8 @@ export default async function handler(request: Request): Promise<Response> {
   const attribution = body.attribution || {};
   const lines = [
     "New project enquiry from the website funnel.",
+    "Lead ID: " + clean(body.lead_id, 80),
+    "Submitted at: " + clean(body.submitted_at, 40),
     "Segment: " + lead.segment,
     "Goal: " + lead.goal,
     "Timeline: " + lead.timeline,
@@ -75,7 +79,7 @@ export default async function handler(request: Request): Promise<Response> {
       from,
       to: [to],
       reply_to: lead.email,
-      subject: "Project enquiry, " + lead.segment + ", " + lead.name,
+      subject: "Project enquiry, " + lead.segment + ", " + lead.name + ", " + clean(body.lead_id, 80),
       text: lines.join("\n"),
     }),
   });

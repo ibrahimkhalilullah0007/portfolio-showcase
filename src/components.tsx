@@ -3,9 +3,12 @@ import {
   analyticsConfigured,
   attributionParams,
   captureAttribution,
+  generateLeadId,
+  identifyLeadInClarity,
   loadMeasurementScripts,
   readConsent,
   saveConsent,
+  submissionTimestamp,
   track,
   trackContactClick,
   trackLeadOnce,
@@ -259,6 +262,45 @@ export function LeadForm({ presetSegment }: { presetSegment?: Segment }) {
     message: "",
   });
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [leadId, setLeadId] = useState("");
+  const [submittedAt, setSubmittedAt] = useState("");
+  const identityRef = useRef<{ leadId: string; submittedAt: string } | null>(null);
+
+  const leadIdentity = () => {
+    if (!identityRef.current) {
+      identityRef.current = { leadId: generateLeadId(), submittedAt: submissionTimestamp() };
+      setLeadId(identityRef.current.leadId);
+      setSubmittedAt(identityRef.current.submittedAt);
+    }
+    return identityRef.current;
+  };
+
+  const leadEventParams = (method: string) => {
+    const identity = leadIdentity();
+    return {
+      lead_id: identity.leadId,
+      event_id: identity.leadId,
+      submitted_at: identity.submittedAt,
+      segment: lead.segment,
+      goal: lead.goal,
+      timeline: lead.timeline,
+      budget: lead.budget,
+      method,
+      user_properties: { segment_interest: lead.segment },
+      ...attributionParams(),
+    };
+  };
+
+  const finishLead = (method: string) => {
+    const identity = leadIdentity();
+    trackLeadOnce(leadEventParams(method));
+    identifyLeadInClarity(identity.leadId, {
+      segment: lead.segment,
+      funnel_step_reached: "3",
+      budget_range: lead.budget,
+      lead_submitted: "yes",
+    });
+  };
 
   const markStarted = (segment: string) => {
     if (!started) {
@@ -321,6 +363,8 @@ export function LeadForm({ presetSegment }: { presetSegment?: Segment }) {
       "WhatsApp or phone: " + lead.phone,
       lead.website ? "Website: " + lead.website : "",
       lead.message ? "Message: " + lead.message : "",
+      "Lead ID: " + leadId,
+      "Submitted at: " + submittedAt,
       "Attribution: " + JSON.stringify(attributionParams()),
     ]
       .filter(Boolean)
@@ -331,23 +375,22 @@ export function LeadForm({ presetSegment }: { presetSegment?: Segment }) {
     if (!validateStep()) return;
     setStatus("sending");
     const attribution = captureAttribution();
+    const identity = leadIdentity();
     try {
       const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...lead, attribution }),
+        body: JSON.stringify({
+          ...lead,
+          lead_id: identity.leadId,
+          submitted_at: identity.submittedAt,
+          attribution,
+        }),
       });
       const result = (await response.json().catch(() => ({}))) as { delivered?: boolean };
       if (response.ok && result.delivered) {
         setStatus("sent");
-        trackLeadOnce({
-          segment: lead.segment,
-          goal: lead.goal,
-          timeline: lead.timeline,
-          budget: lead.budget,
-          method: "api",
-          ...attributionParams(),
-        });
+        finishLead("api");
       } else {
         setStatus("fallback");
       }
@@ -358,14 +401,7 @@ export function LeadForm({ presetSegment }: { presetSegment?: Segment }) {
 
   const confirmFallback = (channel: string) => {
     if (status === "sent") return;
-    trackLeadOnce({
-      segment: lead.segment,
-      goal: lead.goal,
-      timeline: lead.timeline,
-      budget: lead.budget,
-      method: channel,
-      ...attributionParams(),
-    });
+    finishLead(channel);
     trackContactClick(channel, lead.segment);
     setStatus("sent");
   };
@@ -383,6 +419,10 @@ export function LeadForm({ presetSegment }: { presetSegment?: Segment }) {
           <li>You receive a reply by email or WhatsApp with honest next steps, scope and price guidance.</li>
           <li>If the fit is right, a short call agrees the plan. If it is not right, you still keep the advice.</li>
         </ol>
+        <p>
+          Your reference is <strong>{leadId}</strong>, submitted {submittedAt}. Quote it in any follow up message so
+          your enquiry is found instantly.
+        </p>
         <p>Available 24/7, I reply to messages quickly, at any time.</p>
       </div>
     );

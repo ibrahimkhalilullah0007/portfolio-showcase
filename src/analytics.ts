@@ -150,7 +150,10 @@ export type Attribution = {
   utm_content: string;
   gclid: string;
   fbclid: string;
+  msclkid: string;
   landing_page: string;
+  referrer: string;
+  device_type: string;
 };
 
 const ATTRIBUTION_KEY = "lead-attribution";
@@ -162,6 +165,7 @@ const ATTRIBUTION_FIELDS = [
   "utm_content",
   "gclid",
   "fbclid",
+  "msclkid",
 ] as const;
 
 export function captureAttribution(): Attribution {
@@ -180,7 +184,10 @@ export function captureAttribution(): Attribution {
     utm_content: "",
     gclid: "",
     fbclid: "",
+    msclkid: "",
     landing_page: stored.landing_page || window.location.pathname,
+    referrer: stored.referrer || document.referrer || "",
+    device_type: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobile" : "desktop",
   };
   for (const field of ATTRIBUTION_FIELDS) {
     next[field] = params.get(field) || stored[field] || "";
@@ -219,4 +226,33 @@ export function trackLeadOnce(params: DataLayerEvent): boolean {
   }
   track("generate_lead", params);
   return true;
+}
+
+// Lead identity. A unique Lead ID and an ISO timestamp with timezone are
+// generated at submission. The Lead ID doubles as the Meta Pixel event_id
+// for deduplication between browser and any future server events, and as
+// the Clarity custom user ID so the session recording can be found again.
+export function generateLeadId(): string {
+  const random =
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID().slice(0, 8)
+      : Math.random().toString(36).slice(2, 10);
+  return "lead_" + Date.now().toString(36) + "_" + random;
+}
+
+export function submissionTimestamp(): string {
+  const now = new Date();
+  const offsetMinutes = -now.getTimezoneOffset();
+  const sign = offsetMinutes >= 0 ? "+" : "-";
+  const pad = (value: number) => String(Math.abs(value)).padStart(2, "0");
+  const offset = sign + pad(Math.floor(Math.abs(offsetMinutes) / 60)) + ":" + pad(Math.abs(offsetMinutes) % 60);
+  return now.toISOString().replace("Z", offset);
+}
+
+export function identifyLeadInClarity(leadId: string, tags: Record<string, string>) {
+  if (!window.clarity || readConsent() !== "accepted") return;
+  window.clarity("identify", leadId);
+  for (const [key, value] of Object.entries(tags)) {
+    if (value) window.clarity("set", key, value);
+  }
 }

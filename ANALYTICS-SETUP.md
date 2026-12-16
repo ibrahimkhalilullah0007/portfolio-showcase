@@ -73,3 +73,23 @@ How to run the check, in order:
 3. Complete the funnel with test details, confirm form_start, two form_step entries, then exactly one generate_lead.
 4. Refresh and resubmit, confirm the duplicate guard blocks a second generate_lead in the console.
 5. Repeat inside GTM preview, then GA4 DebugView, then Meta test events once the Pixel exists, then Clarity filters once its ID is set.
+
+## Lead data fields
+
+Every funnel submission carries the fields below. Verify them in the console with `?debug=1`, in GTM preview on the generate_lead event, in GA4 DebugView event parameters, in Meta Events Manager test events once the Pixel exists, and in Clarity session filters.
+
+| Field | Captured where | Sent where |
+| --- | --- | --- |
+| lead_id | Generated at submission in the browser | Lead submission, email subject and body, generate_lead event, success screen, Meta Pixel event_id, Clarity custom user ID |
+| submitted_at | Generated at submission, ISO format with timezone offset | Lead submission, generate_lead event, success screen |
+| gclid | Landing page address, kept for the session | generate_lead parameters, lead submission attribution |
+| fbclid | Landing page address, kept for the session | generate_lead parameters, lead submission attribution |
+| msclkid | Landing page address, kept for the session | generate_lead parameters, lead submission attribution |
+| utm_source, utm_medium, utm_campaign, utm_term, utm_content | Landing page address, kept for the session | Every funnel event, lead submission attribution |
+| segment, goal, timeline, budget | Funnel steps 1 to 3 | generate_lead parameters, Meta Lead custom parameters with segment as content category, Clarity tags, lead submission |
+| landing_page | First page of the session | Every funnel event, lead submission attribution |
+| referrer | Browser referrer on landing | generate_lead parameters, lead submission attribution |
+| device_type | Browser user agent, mobile or desktop | generate_lead parameters, lead submission attribution |
+| user_properties segment_interest | Funnel segment choice | generate_lead event for GA4 user properties through GTM |
+
+Privacy rules: email and phone go only to the lead submission and, for advanced matching, to the Meta Pixel tag through GTM variables. They are never written to the dataLayer, never stored in plain text in site code, and never logged. Clarity receives the Lead ID, segment, funnel step reached, budget range and lead submitted yes or no as custom tags, so recordings filter by segment and conversion without personal data.
