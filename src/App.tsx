@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { articles, type Article } from "./articles";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -367,8 +368,8 @@ const topicClusters = [
   {
     title: "SEO and growth expertise",
     intent: "Marketing leads checking whether the growth claims have substance.",
-    href: "#visibility",
-    linkLabel: "Read the visibility system",
+    href: "#marketing",
+    linkLabel: "Read the marketing case studies",
   },
   {
     title: "Experience and credibility",
@@ -477,6 +478,203 @@ const videoCraft = [
   },
 ];
 
+const caseStudies = [
+  {
+    id: "wishcare",
+    tab: "WishCare",
+    title: "SEO with Meta Ads and Google Ads at WishCare",
+    role: "Part time SEO Specialist, 2026 to present",
+    goal: "Grow qualified demand for a health care brand, where a delivered order is the result that counts, not a click on its own.",
+    process: [
+      "Audit the site for crawl health, indexation, speed and page structure, then fix the issues that block ranking.",
+      "Map keyword research to pages by search intent, so informational, comparison and buying pages each have a clear job.",
+      "Improve on page content with answer first sections, clear headings and internal links that form topic clusters.",
+      "Build off page authority through outreach and honest mentions, with quality placed before volume.",
+      "Run Meta Ads and Google Ads with creative and landing pages that match the promise in the ad.",
+      "Review search, ads and delivered order signals together each week, then move budget and effort toward what the evidence supports.",
+    ],
+    deliverables: [
+      "Technical audit with prioritised fixes",
+      "Keyword and topic cluster map",
+      "On page content improvements",
+      "Outreach and authority building",
+      "Meta Ads and Google Ads campaigns",
+      "Weekly reporting a manager can act on",
+    ],
+    tools: ["Google Analytics", "Search Console", "Meta Ads Manager", "Google Ads", "Keyword research tools"],
+    metrics: [
+      "Organic sessions and engaged sessions",
+      "Impressions, clicks and average position by query",
+      "Cost per result and frequency in Ads Manager",
+      "Delivered orders, cancellations and repeat purchase",
+      "Branded search demand over time",
+    ],
+    visual: "traffic",
+    visualTitle: "Search and ads reporting view",
+  },
+  {
+    id: "growthx",
+    tab: "Growthx LLC",
+    title: "Senior SEO and outreach at Growthx LLC",
+    role: "Senior SEO Specialist, March 2025 to August 2025",
+    goal: "Give client sites a search presence that compounds, built on technical health, useful content and authority that other sites choose to cite.",
+    process: [
+      "Start with a full audit: crawling, indexing, rendering, internal links and page experience.",
+      "Group keywords into topic clusters with one strong pillar page and supporting pages for follow up questions.",
+      "Direct content toward original, specific answers with named authorship and clear evidence, the EEAT signals answer systems reward.",
+      "Run outreach to relevant publishers and communities, earning mentions through useful assets rather than paid placement.",
+      "Track rankings, clicks and conversions by cluster, then refresh pages where intent or competition has moved.",
+    ],
+    deliverables: [
+      "Technical SEO audits and fix plans",
+      "Content direction and cluster briefs",
+      "Outreach campaigns and link earning",
+      "Internal linking structure",
+      "Client reporting with next actions",
+    ],
+    tools: ["Search Console", "Google Analytics", "Site audit tools", "Outreach tracking", "Spreadsheet reporting"],
+    metrics: [
+      "Keyword visibility by topic cluster",
+      "Organic clicks and click through rate",
+      "Referring domains and mention quality",
+      "Indexed pages and crawl errors",
+      "Conversions from organic landing pages",
+    ],
+    visual: "authority",
+    visualTitle: "Authority and visibility reporting view",
+  },
+  {
+    id: "healthcare-video",
+    tab: "Healthcare video",
+    title: "Meta video ad creative for healthcare clinics",
+    role: "Client creative work, Bengali storytelling ads",
+    goal: "Help local healthcare clinics earn trust and enquiries from vertical video, with respectful stories that the right viewer recognises.",
+    process: [
+      "Find the patient moment first: the worry, the hope and the question asked in private.",
+      "Write a hook for the first 3 seconds that names the feeling fast, in picture, voice and on screen text.",
+      "Tell the story in Bengali with calm scenes, honest emotion and no medical promises that cannot be supported.",
+      "Design sound scene by scene, voice, music and silence placed where the feeling needs them.",
+      "Close with an end card carrying the name, the place and one clear next step, held long enough to remember.",
+      "Test hooks and concepts in batches, read hold, comments and message quality, then refresh the idea before fatigue grows.",
+    ],
+    deliverables: [
+      "Hook concepts and scripts",
+      "Vertical video ad creative",
+      "Scene by scene sound design",
+      "End cards with a clear next step",
+      "Creative testing log and refresh plan",
+    ],
+    tools: ["Meta Ads Manager", "Adobe Premiere Pro", "Sound design tools", "Creative testing log"],
+    metrics: [
+      "Hold through the opening seconds",
+      "Link clicks and cost per result",
+      "Comment and message quality",
+      "Qualified enquiries and appointments kept",
+      "Frequency and creative fatigue signals",
+    ],
+    visual: "creative",
+    visualTitle: "Creative testing reporting view",
+  },
+];
+
+function renderInline(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (match) {
+      return (
+        <a key={index} href={match[2]} target="_blank" rel="noreferrer">
+          {match[1]}
+        </a>
+      );
+    }
+    return <span key={index}>{part.replace(/\*/g, "")}</span>;
+  });
+}
+
+function ArticleBody({ body }: { body: string }) {
+  const blocks = body
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(
+      (block) =>
+        block !== "" && !block.startsWith("# ") && !block.startsWith("Tags:") && !block.startsWith("Reading time:"),
+    );
+  return (
+    <div className="articleBody">
+      {blocks.map((block, index) => {
+        if (block.startsWith("## ")) {
+          return <h3 key={index}>{block.slice(3)}</h3>;
+        }
+        const lines = block.split("\n").map((line) => line.trim());
+        if (lines.every((line) => /^\d+\.\s/.test(line))) {
+          return (
+            <ol key={index}>
+              {lines.map((line) => (
+                <li key={line}>{renderInline(line.replace(/^\d+\.\s/, ""))}</li>
+              ))}
+            </ol>
+          );
+        }
+        return <p key={index}>{renderInline(lines.join(" "))}</p>;
+      })}
+    </div>
+  );
+}
+
+function IllustrativeDashboard({ kind, title }: { kind: string; title: string }) {
+  return (
+    <figure className="dashboardVisual" aria-label={title + ". Illustrative sample view, not client data."}>
+      <div className="dashboardTop">
+        <span className="dashboardName" aria-hidden="true">
+          Client name hidden
+        </span>
+        <span className="dashboardBadge">Sample view</span>
+      </div>
+      {kind === "traffic" ? (
+        <svg viewBox="0 0 320 150" role="img" aria-label="Illustrative line chart with no client values">
+          <path d="M12 128 H308" className="chartAxis" />
+          <path d="M12 128 V14" className="chartAxis" />
+          <path d="M18 116 C70 108 96 84 140 82 C184 80 210 52 252 44 L302 26" className="chartLine" />
+          <path d="M18 124 C80 120 130 104 180 96 C230 88 268 72 302 60" className="chartLine soft" />
+          <circle cx="252" cy="44" r="5" className="chartDot" />
+          <circle cx="302" cy="26" r="5" className="chartDot" />
+        </svg>
+      ) : kind === "authority" ? (
+        <svg viewBox="0 0 320 150" role="img" aria-label="Illustrative bar chart with no client values">
+          <path d="M12 128 H308" className="chartAxis" />
+          {[34, 52, 44, 70, 62, 88, 104].map((height, index) => (
+            <rect
+              key={index}
+              x={30 + index * 40}
+              y={128 - height}
+              width="22"
+              height={height}
+              rx="5"
+              className={index % 2 === 0 ? "chartBar" : "chartBar soft"}
+            />
+          ))}
+        </svg>
+      ) : (
+        <svg viewBox="0 0 320 150" role="img" aria-label="Illustrative creative testing funnel with no client values">
+          <path d="M40 24 H280 L226 66 H94 Z" className="chartFunnel top" />
+          <path d="M94 74 H226 L196 110 H124 Z" className="chartFunnel mid" />
+          <path d="M124 118 H196 L182 140 H138 Z" className="chartFunnel low" />
+        </svg>
+      )}
+      <div className="dashboardChips" aria-hidden="true">
+        <span>Reach</span>
+        <span>Engagement</span>
+        <span>Qualified result</span>
+      </div>
+      <figcaption>
+        <strong>Illustrative sample view. Not client data.</strong> Company names are blurred by design and no client
+        numbers are shown. The real proof is the process, the deliverables and the metrics watched.
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function App() {
   const [lens, setLens] = useState<Lens>("all");
   const [category, setCategory] = useState("All categories");
@@ -489,7 +687,10 @@ export default function App() {
   const [journeyStep, setJourneyStep] = useState(0);
   const [visibilityTab, setVisibilityTab] = useState("seo");
   const [skillTab, setSkillTab] = useState(0);
+  const [caseTab, setCaseTab] = useState(0);
+  const [openArticle, setOpenArticle] = useState<Article | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
+  const articleModalRef = useRef<HTMLDivElement | null>(null);
   const portraitRef = useRef<HTMLDivElement | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
 
@@ -514,7 +715,17 @@ export default function App() {
   const activeLens = lensOptions.find((item) => item.id === lens) ?? lensOptions[0];
 
   useEffect(() => {
-    const ids = ["journey", "visibility", "projects", "video", "experience", "skills", "contact"];
+    const ids = [
+      "journey",
+      "visibility",
+      "marketing",
+      "research",
+      "projects",
+      "video",
+      "experience",
+      "skills",
+      "contact",
+    ];
     const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
     if (typeof IntersectionObserver === "undefined" || sections.length === 0) return;
     const observer = new IntersectionObserver(
@@ -541,6 +752,11 @@ export default function App() {
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape" && openArticle !== null) {
+        setOpenArticle(null);
+        window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
+        return;
+      }
       if (event.key === "Escape" && selected !== null) {
         setSelected(null);
         window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
@@ -553,7 +769,7 @@ export default function App() {
           target.tagName === "TEXTAREA" ||
           target.tagName === "SELECT" ||
           target.isContentEditable);
-      if (typing || selected !== null || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (typing || selected !== null || openArticle !== null || event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.key === "/") {
         event.preventDefault();
         document.getElementById("projectSearch")?.focus();
@@ -561,7 +777,7 @@ export default function App() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selected]);
+  }, [selected, openArticle]);
 
   useEffect(() => {
     if (selected === null) return;
@@ -588,6 +804,30 @@ export default function App() {
   }, [selected]);
 
   useEffect(() => {
+    if (openArticle === null) return;
+    const modal = articleModalRef.current;
+    modal?.querySelector<HTMLElement>(".modalClose")?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Tab" || modal === null) return;
+      const focusable = Array.from(modal.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")).filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openArticle]);
+
+  useEffect(() => {
     const items = Array.from(document.querySelectorAll(".revealTarget"));
     if (typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
@@ -603,7 +843,7 @@ export default function App() {
     );
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [shown, lens]);
+  }, [shown, lens, caseTab]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -658,6 +898,16 @@ export default function App() {
     gsap.fromTo(".skillPanel", { y: 16, autoAlpha: 0.35 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" });
   }, [skillTab]);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(".casePanel", { y: 20, autoAlpha: 0.3 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out" });
+    gsap.fromTo(
+      ".dashboardVisual svg",
+      { scale: 0.98, autoAlpha: 0.4 },
+      { scale: 1, autoAlpha: 1, duration: 0.7, ease: "power3.out" },
+    );
+  }, [caseTab]);
+
   const tiltPortrait = (event: React.MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const frame = portraitRef.current;
@@ -690,6 +940,16 @@ export default function App() {
     setSelected(project);
   };
 
+  const openArticleReader = (article: Article, trigger: HTMLElement) => {
+    lastFocusedRef.current = trigger;
+    setOpenArticle(article);
+  };
+
+  const closeArticleReader = () => {
+    setOpenArticle(null);
+    window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
+  };
+
   const closeDetails = () => {
     setSelected(null);
     window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
@@ -705,7 +965,9 @@ export default function App() {
 
   const navItems: [string, string][] = [
     ["journey", "Journey"],
-    ["visibility", "Search visibility"],
+    ["visibility", "Visibility"],
+    ["marketing", "Marketing"],
+    ["research", "Research"],
     ["projects", "Projects"],
     ["video", "Video"],
     ["experience", "Experience"],
@@ -934,11 +1196,11 @@ export default function App() {
               ))}
 
               <div className="eeatBlock">
-                <p className="eyebrowGold">E-E-A-T</p>
+                <p className="eyebrowGold">EEAT</p>
                 <h3 className="eeatTitle">Experience, Expertise, Authoritativeness, Trustworthiness</h3>
                 <p className="sectionLead light">
-                  Google and AI answer systems judge content by E-E-A-T. Here is each signal, in plain words, tied to
-                  proof you can check on this page.
+                  Google and AI answer systems judge content by EEAT. Here is each signal, in plain words, tied to proof
+                  you can check on this page.
                 </p>
                 <div className="eeatGrid">
                   {eeat.map((item) => (
@@ -976,6 +1238,112 @@ export default function App() {
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="marketing" className="section lightSection" aria-labelledby="marketingTitle">
+          <div className="sectionInner">
+            <p className="eyebrow">Digital marketing showcase</p>
+            <h2 id="marketingTitle">Marketing proof you can inspect, without invented numbers</h2>
+            <p className="sectionLead">
+              Three anonymised case studies from real roles. Each one shows the goal, the process step by step, the
+              deliverables, the tools and the metrics watched in Google Analytics, Search Console and Ads Manager.
+              Company names in the visuals are blurred by design, and every visual is labelled as an illustrative sample
+              view, not client data. That honesty is the trust signal.
+            </p>
+            <div className="caseTabs" role="tablist" aria-label="Digital marketing case studies">
+              {caseStudies.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={caseTab === index}
+                  className={caseTab === index ? "caseTab active" : "caseTab"}
+                  onClick={() => setCaseTab(index)}
+                >
+                  {item.tab}
+                </button>
+              ))}
+            </div>
+            <article className="casePanel" aria-live="polite">
+              <div className="caseMain">
+                <p className="cardCategory">{caseStudies[caseTab].role}</p>
+                <h3>{caseStudies[caseTab].title}</h3>
+                <p className="caseGoal">
+                  <strong>The goal.</strong> {caseStudies[caseTab].goal}
+                </p>
+                <h4>Process, step by step</h4>
+                <ol className="caseSteps">
+                  {caseStudies[caseTab].process.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+              <div className="caseSide">
+                <IllustrativeDashboard kind={caseStudies[caseTab].visual} title={caseStudies[caseTab].visualTitle} />
+                <h4>Deliverables</h4>
+                <ul className="checkList dark">
+                  {caseStudies[caseTab].deliverables.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <h4>Tools used</h4>
+                <div className="tags">
+                  {caseStudies[caseTab].tools.map((tool) => (
+                    <span key={tool}>{tool}</span>
+                  ))}
+                </div>
+                <h4>Metrics watched</h4>
+                <ul className="metricList">
+                  {caseStudies[caseTab].metrics.map((metric) => (
+                    <li key={metric}>{metric}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+            <p className="caseNote">
+              No traffic numbers, growth percentages, revenue or return figures are claimed here, because those belong
+              to the employers and clients. Ask in an interview and the method, the reporting rhythm and the decision
+              rules can be walked through in detail.
+            </p>
+          </div>
+        </section>
+
+        <section id="research" className="section creamSection" aria-labelledby="researchTitle">
+          <div className="sectionInner">
+            <p className="eyebrow">Research and writing</p>
+            <h2 id="researchTitle">Market research, written from the work</h2>
+            <p className="sectionLead">
+              Three research style articles from December 2026 on where search and paid social are rising, where they
+              are falling, and where the work moves next. Evidence is cited, outlook is labelled, and each article reads
+              in full right here.
+            </p>
+            <div className="articleGrid">
+              {articles.map((article, index) => (
+                <article key={article.id} className="articleCard revealTarget">
+                  <p className="articleNumber" aria-hidden="true">
+                    {index + 1}
+                  </p>
+                  <p className="cardCategory">
+                    {article.date} · {article.readingTime} read
+                  </p>
+                  <h3>{article.title}</h3>
+                  <p>{article.summary}</p>
+                  <div className="tags">
+                    {article.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className="primaryButton small"
+                    onClick={(event) => openArticleReader(article, event.currentTarget)}
+                  >
+                    Read the article
+                  </button>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -1308,6 +1676,8 @@ export default function App() {
         </p>
         <nav aria-label="Footer navigation">
           <a href="#top">Back to top</a>
+          <a href="#marketing">Marketing</a>
+          <a href="#research">Research</a>
           <a href="#projects">Projects</a>
           <a href="#video">Video</a>
           <a href={githubUrl} target="_blank" rel="noreferrer">
@@ -1321,6 +1691,41 @@ export default function App() {
           Portfolio projects built in December 2026 with sample data labelled as sample. No client results are claimed.
         </p>
       </footer>
+
+      {openArticle ? (
+        <div className="modalBackdrop" role="presentation" onClick={closeArticleReader}>
+          <div
+            ref={articleModalRef}
+            className="modal articleModal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={openArticle.title}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button type="button" className="modalClose" onClick={closeArticleReader} aria-label="Close article">
+              ×
+            </button>
+            <p className="cardCategory">
+              Research and writing · {openArticle.date} · {openArticle.readingTime} read
+            </p>
+            <h2>{openArticle.title}</h2>
+            <div className="tags">
+              {openArticle.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+            <ArticleBody body={openArticle.body} />
+            <div className="cardActions">
+              <button type="button" className="quietButton dark small" onClick={closeArticleReader}>
+                Back to the showcase
+              </button>
+              <a className="primaryButton small" href="#contact" onClick={closeArticleReader}>
+                Talk about this work
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {selected ? (
         <div className="modalBackdrop" role="presentation" onClick={closeDetails}>
