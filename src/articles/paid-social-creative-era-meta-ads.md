@@ -8,7 +8,7 @@ Reading time: about 7 minutes
 
 December 2026
 
-By Ibrahim Khalil Ullah, SEO and digital marketing specialist based in Bangladesh, with field experience since September 2020. He works part time as SEO Specialist at WishCare, running Meta Ads and Google Ads, and previously served as Senior SEO Specialist at Growthx LLC from March to August 2025. His client work also includes Bengali healthcare video ad creative.
+By Ibrahim Khalil Ullah, SEO and digital marketing specialist based in Bangladesh, working remotely with clients and teams across 26 countries, including the US and Canada, with field experience since September 2020. He works part time as SEO Specialist at WishCare, running Meta Ads and Google Ads, and previously served as Senior SEO Specialist at Growthx LLC from March to August 2025. His client work also includes Bengali healthcare video ad creative.
 
 ## The market is moving toward social and video
 

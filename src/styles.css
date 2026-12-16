@@ -2210,3 +2210,107 @@ a.contactCard:hover {
     padding: 24px 20px;
   }
 }
+
+.eeatBlock,
+.clusterBlock {
+  width: 100%;
+  margin-top: 72px;
+  padding-top: 52px;
+}
+
+.eeatTitle {
+  max-width: 900px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.eeatGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.eeatCard {
+  padding: 30px 28px;
+  line-height: 1.65;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.eeatCard h4 {
+  font-size: 1.28rem;
+  line-height: 1.3;
+  overflow-wrap: normal;
+}
+
+.eeatProof {
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.clusterGrid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.clusterCard {
+  grid-column: span 2;
+  padding: 28px;
+  line-height: 1.65;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.clusterCard:nth-child(4),
+.clusterCard:nth-child(5) {
+  grid-column: span 3;
+}
+
+.clusterCard h4 {
+  font-size: 1.18rem;
+  line-height: 1.4;
+}
+
+.clusterCard p {
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 1020px) {
+  .eeatGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clusterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clusterCard,
+  .clusterCard:nth-child(4),
+  .clusterCard:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .clusterCard:nth-child(5) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 620px) {
+  .eeatGrid,
+  .clusterGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .clusterCard,
+  .clusterCard:nth-child(4),
+  .clusterCard:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .eeatCard,
+  .clusterCard {
+    padding: 24px 22px;
+  }
+}

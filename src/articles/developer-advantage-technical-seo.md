@@ -8,7 +8,7 @@ Reading time: about 7 minutes
 
 By Ibrahim Khalil Ullah, SEO specialist and full stack developer. December 2026.
 
-I am based in Bangladesh, with field experience since September 2020 and a B.Sc. in Computer Science and Engineering from 2020. I work part time as an SEO Specialist at WishCare. Before that, I was Senior SEO Specialist at Growthx LLC from March to August 2025, and a full stack intern at Prayers Connect, working remotely with a team in New York, from 2024 to 2025. In December 2026 I built eleven live portfolio projects with sample data clearly labelled. Each public page needed a rendering choice, a performance budget, clear metadata and a journey a visitor could complete without confusion.
+I am based in Bangladesh, working remotely with clients and teams across 26 countries, including the US and Canada, with field experience since September 2020 and a B.Sc. in Computer Science and Engineering from 2020. I work part time as an SEO Specialist at WishCare. Before that, I was Senior SEO Specialist at Growthx LLC from March to August 2025, and a full stack intern at Prayers Connect, working remotely with a team in New York, from 2024 to 2025. In December 2026 I built eleven live portfolio projects with sample data clearly labelled. Each page needed a rendering choice, a performance budget and clear metadata.
 
 ## The market is asking for deeper technical judgement
 

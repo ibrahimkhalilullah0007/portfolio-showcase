@@ -1009,19 +1009,21 @@ export default function App() {
         <div className="heroAura" aria-hidden="true" />
         <div className="heroInner">
           <div className="heroText">
-            <p className="eyebrowGold">Full stack developer and SEO specialist</p>
+            <p className="eyebrowGold">Full Stack Engineer and SEO Specialist</p>
             <h1>
               Ibrahim
               <span>Khalil Ullah</span>
             </h1>
             <p className="heroPromise">I build complete products, then help them get found.</p>
             <p className="heroIntro">
-              Engineering proof and marketing proof in one person. React, Next.js and TypeScript on the front, Node.js
-              and MongoDB behind it, and SEO, AIO, AEO and GEO bringing the right people to the door.
+              I am a full stack engineer who builds complete products with Next.js, TypeScript, React, Node.js and
+              MongoDB, proven in full stack work with Prayers Connect, a New York team, and in 11 live projects with
+              public code. I am also an SEO specialist across SEO, AIO, AEO, GEO and Meta Ads, so the products I build
+              also get found.
             </p>
             <p className="heroCurrent">
-              Currently part time SEO Specialist at WishCare. Cumilla, Bangladesh, working remotely. Field experience
-              since September 2020.
+              Currently part time SEO Specialist at WishCare. Based in Bangladesh, working remotely with clients and
+              teams across 26 countries, including the US and Canada. Field experience since September 2020.
             </p>
             <div className="heroActions">
               <a className="primaryButton" href="#projects">
@@ -1041,8 +1043,8 @@ export default function App() {
                 <dd>in SEO, outreach and digital marketing</dd>
               </div>
               <div>
-                <dt>2020</dt>
-                <dd>B.Sc. Computer Science and Engineering</dd>
+                <dt>26 countries</dt>
+                <dd>clients and teams, including the US and Canada</dd>
               </div>
             </dl>
           </div>
@@ -1061,6 +1063,7 @@ export default function App() {
               Available 24/7, I reply to messages quickly, at any time.
             </p>
             <div className="heroChips" aria-label="Core strengths">
+              <span>Full stack engineer · Next.js · TypeScript</span>
               <span>SEO · AIO · AEO · GEO</span>
               <span>Meta ads video creative</span>
             </div>
@@ -1194,49 +1197,50 @@ export default function App() {
                   <strong>{item.short}</strong> {item.line}
                 </span>
               ))}
+            </div>
 
-              <div className="eeatBlock">
-                <p className="eyebrowGold">EEAT</p>
-                <h3 className="eeatTitle">Experience, Expertise, Authoritativeness, Trustworthiness</h3>
-                <p className="sectionLead light">
-                  Google and AI answer systems judge content by EEAT. Here is each signal, in plain words, tied to proof
-                  you can check on this page.
-                </p>
-                <div className="eeatGrid">
-                  {eeat.map((item) => (
-                    <article key={item.title} className="eeatCard revealTarget">
-                      <span className="eeatLetter" aria-hidden="true">
-                        {item.letter}
-                      </span>
-                      <h4>{item.title}</h4>
-                      <p className="eeatLine">{item.line}</p>
-                      <p className="eeatProof">{item.proof}</p>
-                    </article>
-                  ))}
-                </div>
+            <div className="eeatBlock">
+              <p className="eyebrowGold">EEAT</p>
+              <h3 className="eeatTitle">Experience, Expertise, Authoritativeness, Trustworthiness</h3>
+              <p className="sectionLead light">
+                Google and AI answer systems must decide whether content can be trusted before they rank it or quote it.
+                EEAT is how they judge: experience, expertise, authoritativeness and trustworthiness. Below is each
+                signal in plain words, with checkable proof for every one.
+              </p>
+              <div className="eeatGrid">
+                {eeat.map((item) => (
+                  <article key={item.title} className="eeatCard revealTarget">
+                    <span className="eeatLetter" aria-hidden="true">
+                      {item.letter}
+                    </span>
+                    <h4>{item.title}</h4>
+                    <p className="eeatLine">{item.line}</p>
+                    <p className="eeatProof">{item.proof}</p>
+                  </article>
+                ))}
               </div>
-              <div className="clusterBlock">
-                <p className="eyebrowGold">Topic clusters</p>
-                <h3 className="eeatTitle">This site is built as five topic clusters</h3>
-                <p className="sectionLead light">
-                  Each cluster has one pillar section, one search intent and internal links to its neighbours, so a
-                  visitor and a search engine both understand how the topics connect. That structure is the SEO
-                  thinking, applied to my own site.
-                </p>
-                <div className="clusterGrid">
-                  {topicClusters.map((cluster, index) => (
-                    <article key={cluster.title} className="clusterCard revealTarget">
-                      <span className="clusterNumber" aria-hidden="true">
-                        {index + 1}
-                      </span>
-                      <h4>{cluster.title}</h4>
-                      <p>{cluster.intent}</p>
-                      <a className="textLink" href={cluster.href}>
-                        {cluster.linkLabel}
-                      </a>
-                    </article>
-                  ))}
-                </div>
+            </div>
+            <div className="clusterBlock">
+              <p className="eyebrowGold">Topic clusters</p>
+              <h3 className="eeatTitle">This site is built as five topic clusters</h3>
+              <p className="sectionLead light">
+                This site is organised the way I organise SEO work for clients: one pillar topic, supporting sections
+                around it, and links between them. Visitors and search engines can both follow the whole subject without
+                getting lost. Each cluster below names who it serves and where it leads.
+              </p>
+              <div className="clusterGrid">
+                {topicClusters.map((cluster, index) => (
+                  <article key={cluster.title} className="clusterCard revealTarget">
+                    <span className="clusterNumber" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <h4>{cluster.title}</h4>
+                    <p>{cluster.intent}</p>
+                    <a className="textLink" href={cluster.href}>
+                      {cluster.linkLabel}
+                    </a>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
@@ -1248,7 +1252,8 @@ export default function App() {
             <h2 id="marketingTitle">Marketing proof you can inspect, without invented numbers</h2>
             <p className="sectionLead">
               Three anonymised case studies from real roles. Each one shows the goal, the process step by step, the
-              deliverables, the tools and the metrics watched in Google Analytics, Search Console and Ads Manager.
+              deliverables, the tools and the metrics watched in Google Analytics, Search Console and Ads Manager. The
+              work behind these studies spans clients and teams across 26 countries, including the US and Canada.
               Company names in the visuals are blurred by design, and every visual is labelled as an illustrative sample
               view, not client data. That honesty is the trust signal.
             </p>
@@ -1627,8 +1632,9 @@ export default function App() {
             <p className="eyebrowGold">Contact</p>
             <h2 id="contactTitle">Let us build something people can find</h2>
             <p className="sectionLead light">
-              Open to full stack developer, SEO specialist and growth roles, remote worldwide from Bangladesh. Available
-              24/7, I reply to messages quickly, at any time.
+              Open to full stack engineer, SEO specialist and growth roles, working remotely with teams across 26
+              countries, including the US and Canada, from my base in Bangladesh. Available 24/7, I reply to messages
+              quickly, at any time.
             </p>
             <div className="contactGrid">
               <div className="contactCard revealTarget">

@@ -6,7 +6,7 @@ Tags: SEO, AEO, GEO, AI Overviews, EEAT
 
 Reading time: 6 minutes
 
-By Ibrahim Khalil Ullah, December 2026. Ibrahim is an SEO specialist based in Bangladesh, with field experience since September 2020. He works part time as an SEO Specialist at WishCare and previously served as Senior SEO Specialist at Growthx LLC from March to August 2025.
+By Ibrahim Khalil Ullah, December 2026. Ibrahim is an SEO specialist based in Bangladesh, working remotely with clients and teams across 26 countries, including the US and Canada, with field experience since September 2020. He works part time as an SEO Specialist at WishCare and previously served as Senior SEO Specialist at Growthx LLC from March to August 2025.
 
 ## The short answer
 
