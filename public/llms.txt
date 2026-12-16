@@ -16,6 +16,7 @@ Available 24/7, I reply to messages quickly, at any time.
 8. Phone: +8801728057536
 9. LinkedIn: https://www.linkedin.com/in/ibrahim-khalil-ullah/
 10. GitHub: https://github.com/ibrahimkhalilullah0007
+11. Medium: https://medium.com/@ibrahimkhalilullah9161
 
 ## Main page sections
 
@@ -24,7 +25,7 @@ Available 24/7, I reply to messages quickly, at any time.
 3. [SEO customer journey](https://ibrahimkhalilullah.vercel.app/#journey): awareness, consideration, decision and retention, with search intent, content type and SEO, AIO, AEO and GEO actions per stage.
 4. [Search visibility](https://ibrahimkhalilullah.vercel.app/#visibility): SEO, AIO, AEO and GEO explained, with EEAT proof and five topic clusters.
 5. [Digital marketing showcase](https://ibrahimkhalilullah.vercel.app/#marketing): three anonymised case studies from real roles, process, deliverables, tools and metrics watched, with illustrative visuals labelled as sample views and no client numbers claimed.
-6. [Research and writing](https://ibrahimkhalilullah.vercel.app/#research): three research articles from December 2026, readable in full on the page.
+6. [Research and writing](https://ibrahimkhalilullah.vercel.app/#research): three research articles from December 2026, readable in full on the page and on Medium.
 7. [Projects](https://ibrahimkhalilullah.vercel.app/#projects): eleven live portfolio projects with public code and sample data labelled as sample.
 8. [Video creative](https://ibrahimkhalilullah.vercel.app/#video): Bengali storytelling Meta video ad craft for healthcare clinics, samples shared privately on request.
 9. [Experience](https://ibrahimkhalilullah.vercel.app/#experience): dated roles from September 2020 to the present.
@@ -48,9 +49,9 @@ Available 24/7, I reply to messages quickly, at any time.
 
 ## Research articles, December 2026
 
-1. [Search After Google: How AI Answers Are Rewriting the Click](https://ibrahimkhalilullah.vercel.app/#research): AI Overviews, AEO and GEO are changing where discovery happens and which pages still earn visits.
-2. [Paid Social in the Creative Era: Why Meta Ads Now Reward the Ad Itself](https://ibrahimkhalilullah.vercel.app/#research): video creative, clear hooks and honest measurement now matter more than narrow targeting.
-3. [The Developer Advantage in SEO: Why the Next Specialist Must Read Code](https://ibrahimkhalilullah.vercel.app/#research): technical SEO sits where rendering, performance, structured data and the customer journey meet.
+1. [Search After Google: How AI Answers Are Rewriting the Click](https://medium.com/@ibrahimkhalilullah9161/search-after-google-how-ai-answers-are-rewriting-the-click-f45c7ee85d6c): AI Overviews, AEO and GEO are changing where discovery happens and which pages still earn visits.
+2. [Paid Social in the Creative Era: Why Meta Ads Now Reward the Ad Itself](https://medium.com/@ibrahimkhalilullah9161/paid-social-in-the-creative-era-why-meta-ads-now-reward-the-ad-itself-c8c50a0fb127): video creative, clear hooks and honest measurement now matter more than narrow targeting.
+3. [The Developer Advantage in SEO: Why the Next Specialist Must Read Code](https://medium.com/@ibrahimkhalilullah9161/the-developer-advantage-in-seo-why-the-next-specialist-must-read-code-a3329e5ef5af): technical SEO sits where rendering, performance, structured data and the customer journey meet.
 
 ## Honesty notes
 

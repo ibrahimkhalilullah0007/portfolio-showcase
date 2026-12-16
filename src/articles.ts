@@ -10,6 +10,7 @@ export type Article = {
   date: string;
   tags: string[];
   body: string;
+  mediumUrl: string;
 };
 
 export const articles: Article[] = [
@@ -22,6 +23,8 @@ export const articles: Article[] = [
     date: "December 2026",
     tags: ["SEO", "AEO", "GEO", "AI Overviews", "EEAT"],
     body: searchAfterGoogle,
+    mediumUrl:
+      "https://medium.com/@ibrahimkhalilullah9161/search-after-google-how-ai-answers-are-rewriting-the-click-f45c7ee85d6c",
   },
   {
     id: "paid-social-creative-era",
@@ -32,6 +35,8 @@ export const articles: Article[] = [
     date: "December 2026",
     tags: ["Meta Ads", "Paid Social", "Video Creative", "Creative Testing", "Marketing Measurement"],
     body: paidSocial,
+    mediumUrl:
+      "https://medium.com/@ibrahimkhalilullah9161/paid-social-in-the-creative-era-why-meta-ads-now-reward-the-ad-itself-c8c50a0fb127",
   },
   {
     id: "developer-advantage",
@@ -42,5 +47,7 @@ export const articles: Article[] = [
     date: "December 2026",
     tags: ["Technical SEO", "Core Web Vitals", "Rendering", "Structured Data", "Customer Journey"],
     body: developerAdvantage,
+    mediumUrl:
+      "https://medium.com/@ibrahimkhalilullah9161/the-developer-advantage-in-seo-why-the-next-specialist-must-read-code-a3329e5ef5af",
   },
 ];

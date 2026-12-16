@@ -2112,9 +2112,12 @@ a.contactCard:hover {
   margin: 0;
 }
 
-.articleCard .primaryButton {
+.articleActions {
   margin-top: auto;
-  align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
 }
 
 .articleNumber {

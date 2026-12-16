@@ -1426,7 +1426,8 @@ export default function App() {
             <p className="sectionLead">
               Three research style articles by Ibrahim Khalil Ullah from December 2026 on where search and paid social
               are rising, where they are falling, and where the work moves next. Evidence is cited, outlook is labelled,
-              and each article reads in full right here, written for marketing teams and founders planning 2027.
+              and each article reads in full right here and on Medium, written for marketing teams and founders planning
+              2027.
             </p>
             <div className="articleGrid">
               {articles.map((article, index) => (
@@ -1444,13 +1445,18 @@ export default function App() {
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
-                  <button
-                    type="button"
-                    className="primaryButton small"
-                    onClick={(event) => openArticleReader(article, event.currentTarget)}
-                  >
-                    Read the article
-                  </button>
+                  <div className="articleActions">
+                    <button
+                      type="button"
+                      className="primaryButton small"
+                      onClick={(event) => openArticleReader(article, event.currentTarget)}
+                    >
+                      Read the article
+                    </button>
+                    <a className="quietButton small" href={article.mediumUrl} target="_blank" rel="noopener noreferrer">
+                      Read on Medium
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>
