@@ -4,9 +4,12 @@ const githubUrl = "https://github.com/ibrahimkhalilullah0007";
 const linkedinUrl = "https://www.linkedin.com/in/ibrahim-khalil-ullah/";
 const email = "ibrahimkhalilullah9161@gmail.com";
 
+type Lens = "all" | "seo" | "dev" | "video";
+
 type Project = {
   name: string;
   category: string;
+  lens: Exclude<Lens, "all" | "video">;
   summary: string;
   features: string[];
   proves: string;
@@ -18,15 +21,35 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "AI SEO Content Assistant",
+    category: "SEO and growth",
+    lens: "seo",
+    summary:
+      "A Next.js studio that turns a topic and keyword into a structured SEO brief and draft, with five prompt templates and a streaming response view.",
+    features: [
+      "Five prompt templates for briefs, outlines and rewrites",
+      "Streaming generation through a route handler",
+      "Clearly labelled demo mode when no provider key is set",
+      "Server side key handling through environment variables",
+    ],
+    proves:
+      "Modern search thinking built as a real product, connecting content systems with the way answers are generated today.",
+    stack: ["Next.js", "TypeScript", "React", "Streaming"],
+    liveUrl: "https://ai-seo-content-assistant.vercel.app",
+    githubUrl: "https://github.com/ibrahimkhalilullah0007/ai-seo-content-assistant",
+    featured: true,
+  },
+  {
     name: "Outreach Tracker",
     category: "Full stack",
+    lens: "dev",
     summary:
-      "A complete client and server app to track SEO outreach prospects, follow up dates and replies, with search, filters, due warnings and CSV export.",
+      "A complete client and server app to track SEO outreach prospects, follow up dates and replies, with account sign in, search, filters and CSV export.",
     features: [
+      "Account sign in with hashed passwords and a protected workspace",
       "REST API built with Express and clear route structure",
-      "MongoDB data model with a safe fallback store for the demo",
-      "Search, status filters and due date warnings",
-      "CSV export for reporting and handover",
+      "MongoDB data model with owner scoped records",
+      "Search, status filters, due warnings and CSV export",
     ],
     proves:
       "End to end product building, interface, API, database and deployment, shaped by real outreach workflow knowledge.",
@@ -37,7 +60,8 @@ const projects: Project[] = [
   },
   {
     name: "SEO Audit Dashboard",
-    category: "Marketing tools",
+    category: "SEO and growth",
+    lens: "seo",
     summary:
       "An audit workspace that scores sample pages, groups issues by severity, opens issue detail and tracks keyword positions in one calm view.",
     features: [
@@ -54,7 +78,8 @@ const projects: Project[] = [
   },
   {
     name: "Meta Ads Campaign Planner",
-    category: "Marketing tools",
+    category: "SEO and growth",
+    lens: "seo",
     summary:
       "A campaign planner with a budget calculator that estimates reach, clicks and cost per result from clear sample assumptions.",
     features: [
@@ -72,6 +97,7 @@ const projects: Project[] = [
   {
     name: "Clinic Appointment Booking",
     category: "Business apps",
+    lens: "dev",
     summary:
       "A booking flow for a sample clinic, with doctor search, date and time slot picking, validated forms and booking management.",
     features: [
@@ -88,6 +114,7 @@ const projects: Project[] = [
   {
     name: "Commerce Storefront",
     category: "Commerce",
+    lens: "dev",
     summary:
       "An online shop with product search and filters, a cart, a checkout form with validation and an order confirmation view.",
     features: [
@@ -104,6 +131,7 @@ const projects: Project[] = [
   {
     name: "Task Project Board",
     category: "Productivity",
+    lens: "dev",
     summary:
       "A project board with drag and drop columns, priorities, assignees, due dates and search, saved in the browser.",
     features: [
@@ -120,6 +148,7 @@ const projects: Project[] = [
   {
     name: "Job Application Tracker",
     category: "Productivity",
+    lens: "dev",
     summary:
       "A tracker for job applications with a six stage pipeline, next steps, search, filters and simple conversion statistics.",
     features: [
@@ -136,6 +165,7 @@ const projects: Project[] = [
   {
     name: "Invoice Generator",
     category: "Business apps",
+    lens: "dev",
     summary:
       "An invoice builder with line items, tax and discount maths, a document preview, a clean print view and saved invoices.",
     features: [
@@ -152,6 +182,7 @@ const projects: Project[] = [
   {
     name: "Analytics Dashboard",
     category: "Data",
+    lens: "seo",
     summary:
       "A website analytics view with KPI cards, line and bar and donut charts drawn in code, date ranges and a searchable top pages table.",
     features: [
@@ -168,6 +199,7 @@ const projects: Project[] = [
   {
     name: "URL Shortener Analytics",
     category: "Full stack",
+    lens: "dev",
     summary:
       "A short link tool with custom aliases, copy buttons, click recording and per link statistics, stored in the browser for the demo.",
     features: [
@@ -183,13 +215,119 @@ const projects: Project[] = [
   },
 ];
 
-const categories = ["All projects", ...Array.from(new Set(projects.map((p) => p.category)))];
+const categories = ["All categories", ...Array.from(new Set(projects.map((p) => p.category)))];
+
+const lensOptions: { id: Lens; label: string; note: string }[] = [
+  { id: "all", label: "All work", note: "Every live project, featured first." },
+  { id: "seo", label: "SEO and growth", note: "Tools and systems that help products get found and measured." },
+  { id: "dev", label: "Development", note: "Complete products with forms, state, data and deployment." },
+  {
+    id: "video",
+    label: "Video creative",
+    note: "Client video work lives in its own section below, with samples shared on request.",
+  },
+];
+
+const visibility = [
+  {
+    id: "seo",
+    short: "SEO",
+    title: "Search Engine Optimisation",
+    line: "Help the right pages rank on Google when people search with intent to buy, book or learn.",
+    work: [
+      "Technical audits, crawl health, speed and indexation",
+      "Keyword research mapped to pages and search intent",
+      "On page structure, headings, internal links and schema",
+      "Outreach link building with quality over volume",
+    ],
+    proof:
+      "Senior SEO Specialist at Growthx LLC, now part time SEO Specialist at WishCare with on page and off page ownership.",
+  },
+  {
+    id: "aio",
+    short: "AIO",
+    title: "AI Optimisation",
+    line: "Prepare content and data so AI systems can read, trust and reuse your brand correctly.",
+    work: [
+      "Clean entity information, names, services and locations",
+      "Structured data that machines can parse without guessing",
+      "Consistent facts across site, profiles and listings",
+      "Content written in clear, extractable sections",
+    ],
+    proof:
+      "Built into every product here, from semantic headings and schema on this page to the AI SEO Content Assistant.",
+  },
+  {
+    id: "aeo",
+    short: "AEO",
+    title: "Answer Engine Optimisation",
+    line: "Win the direct answer when a person asks a question and expects one clear response.",
+    work: [
+      "Question research from real customer language",
+      "Short direct answers first, depth right after",
+      "FAQ structure that earns featured answer placement",
+      "Topic clusters that cover a subject completely",
+    ],
+    proof: "HubSpot AEO certified, with answer first content systems used in client and product work.",
+  },
+  {
+    id: "geo",
+    short: "GEO",
+    title: "Generative Engine Optimisation",
+    line: "Earn citations inside generated answers, where the shortlist is written before the click.",
+    work: [
+      "Original, specific content worth citing",
+      "Clear authorship, dates and credibility signals",
+      "Comparisons and evidence that models can quote",
+      "Brand mentions across trusted, relevant sources",
+    ],
+    proof: "Applied through outreach experience since 2020 and content systems designed for citation, not only clicks.",
+  },
+];
+
+const journey = [
+  {
+    title: "Arrive and orient",
+    sees: "You see who I am, what I build and why it is credible, in ten seconds.",
+    does: "Read the hero, then choose projects or contact.",
+  },
+  {
+    title: "Choose your lens",
+    sees: "SEO and growth, development or video creative, each with its own proof.",
+    does: "Tap a lens and watch the project list respond at once.",
+  },
+  {
+    title: "Scan the proof",
+    sees: "Eleven live projects with category, stack and a plain proof line on every card.",
+    does: "Filter, search, then open a live demo and its code side by side.",
+  },
+  {
+    title: "Inspect deeply",
+    sees: "Features, honest sample data labels and what each project proves.",
+    does: "Open details without losing your place on the page.",
+  },
+  {
+    title: "Verify the person",
+    sees: "Roles with visible dates from 2020 to today, degree and certificates.",
+    does: "Check the timeline against the work you just opened.",
+  },
+  {
+    title: "Decide and contact",
+    sees: "One email, LinkedIn and GitHub, with a clear availability line.",
+    does: "Copy the email or write directly. One tap, confirmed in place.",
+  },
+];
 
 const skillGroups = [
   {
+    title: "Search and growth",
+    note: "The full visibility stack, from Google rankings to generated answers.",
+    skills: ["SEO", "AIO", "AEO", "GEO", "Outreach", "Meta Ads", "Google Ads", "Conversion tracking", "Analytics"],
+  },
+  {
     title: "Frontend",
     note: "Interfaces that feel fast, clear and trustworthy on every screen size.",
-    skills: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Responsive design", "Form validation"],
+    skills: ["React", "Next.js", "TypeScript", "JavaScript", "Responsive design", "Form validation", "Accessibility"],
   },
   {
     title: "Backend",
@@ -197,15 +335,21 @@ const skillGroups = [
     skills: ["Node.js", "Express", "MongoDB", "REST APIs", "Authentication flows", "Data modelling"],
   },
   {
-    title: "Growth",
-    note: "The marketing layer most developers never learn, built into every product.",
-    skills: ["SEO", "Outreach", "Meta Ads", "Google Ads", "Conversion tracking", "Analytics"],
+    title: "Creative and craft",
+    note: "Video ad creative and clean delivery when the product needs a story.",
+    skills: ["Meta video ads", "Bengali storytelling", "Sound design", "Adobe Premiere Pro", "Git", "GitHub", "Vercel"],
   },
-  {
-    title: "Tools and craft",
-    note: "Clean code, honest presentation and creative work when the product needs it.",
-    skills: ["Git", "GitHub", "Vercel", "Adobe Premiere Pro", "Video ad creative", "Copywriting"],
-  },
+];
+
+const certificates = [
+  "Google Analytics",
+  "Google Ads Search",
+  "HubSpot AEO",
+  "HubSpot Content Marketing",
+  "HubSpot Social Media",
+  "Canva Graphic Design",
+  "Google Vids Video Editing",
+  "Simplilearn Digital Marketing 101",
 ];
 
 const timeline = [
@@ -244,37 +388,41 @@ const timeline = [
   },
 ];
 
-const services = [
+const videoCraft = [
   {
-    title: "Full stack product builds",
-    detail:
-      "Interface, API, database and deployment in one pair of hands, so your product ships without handover gaps.",
+    step: "The hook",
+    time: "First 3 seconds",
+    detail: "One emotional line and one clear face of the problem, so the right viewer stops scrolling.",
   },
   {
-    title: "Growth ready from day one",
-    detail:
-      "Technical SEO, tracking and measurement planned into the build, so launch day is also the first day of learning.",
+    step: "The story",
+    time: "Middle",
+    detail: "Bengali storytelling with a patient journey people recognise, told with care and respect.",
   },
   {
-    title: "Marketing tools and dashboards",
-    detail:
-      "Audit views, campaign planners and analytics screens that turn specialist knowledge into daily team habits.",
+    step: "The sound",
+    time: "Every scene",
+    detail: "Scene by scene sound design, voice, music and silence placed where the feeling needs them.",
   },
   {
-    title: "Creative that converts",
-    detail:
-      "Meta ads and Bengali storytelling video creative, edited in Adobe Premiere Pro, made for real clinic and commerce audiences.",
+    step: "The end card",
+    time: "Final seconds",
+    detail: "Name, place and one clear next step, held long enough to read and remember.",
   },
 ];
 
 export default function App() {
-  const [category, setCategory] = useState("All projects");
+  const [lens, setLens] = useState<Lens>("all");
+  const [category, setCategory] = useState("All categories");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
-  const [activeSection, setActiveSection] = useState("projects");
+  const [activeSection, setActiveSection] = useState("top");
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [journeyStep, setJourneyStep] = useState(0);
+  const [visibilityTab, setVisibilityTab] = useState("seo");
+  const [skillTab, setSkillTab] = useState(0);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
 
@@ -283,30 +431,23 @@ export default function App() {
     return [...projects]
       .sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false))
       .filter((p) => {
-        const inCategory = category === "All projects" || p.category === category;
+        const inLens = lens === "all" || p.lens === lens;
+        const inCategory = category === "All categories" || p.category === category;
         const inSearch =
           query === "" ||
           p.name.toLowerCase().includes(query) ||
           p.summary.toLowerCase().includes(query) ||
           p.category.toLowerCase().includes(query) ||
           p.stack.join(" ").toLowerCase().includes(query);
-        return inCategory && inSearch;
+        return inLens && inCategory && inSearch;
       });
-  }, [category, search]);
+  }, [lens, category, search]);
+
+  const activeVisibility = visibility.find((item) => item.id === visibilityTab) ?? visibility[0];
+  const activeLens = lensOptions.find((item) => item.id === lens) ?? lensOptions[0];
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelected(null);
-        window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
-    const ids = ["skills", "explore", "projects", "experience", "services", "contact"];
+    const ids = ["journey", "visibility", "projects", "video", "experience", "skills", "contact"];
     const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
     if (typeof IntersectionObserver === "undefined" || sections.length === 0) return;
     const observer = new IntersectionObserver(
@@ -333,6 +474,11 @@ export default function App() {
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape" && selected !== null) {
+        setSelected(null);
+        window.setTimeout(() => lastFocusedRef.current?.focus(), 0);
+        return;
+      }
       const target = event.target as HTMLElement | null;
       const typing =
         target !== null &&
@@ -353,8 +499,7 @@ export default function App() {
   useEffect(() => {
     if (selected === null) return;
     const modal = modalRef.current;
-    const closeButton = modal?.querySelector<HTMLElement>(".modalClose");
-    closeButton?.focus();
+    modal?.querySelector<HTMLElement>(".modalClose")?.focus();
     function onKey(event: KeyboardEvent) {
       if (event.key !== "Tab" || modal === null) return;
       const focusable = Array.from(modal.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")).filter(
@@ -376,9 +521,8 @@ export default function App() {
   }, [selected]);
 
   useEffect(() => {
-    const items = Array.from(document.querySelectorAll(".card, .skillCard, .serviceCard, .timelineItem, .contactCard"));
+    const items = Array.from(document.querySelectorAll(".revealTarget"));
     if (typeof IntersectionObserver === "undefined") return;
-    items.forEach((item) => item.classList.add("reveal"));
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -392,14 +536,14 @@ export default function App() {
     );
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [shown]);
+  }, [shown, lens]);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
       setCopyFailed(false);
-      window.setTimeout(() => setCopied(false), 2400);
+      window.setTimeout(() => setCopied(false), 2600);
     } catch {
       setCopied(false);
       setCopyFailed(true);
@@ -417,11 +561,20 @@ export default function App() {
   };
 
   const clearFilters = () => {
-    setCategory("All projects");
+    setLens("all");
+    setCategory("All categories");
     setSearch("");
   };
 
-  const filtersActive = category !== "All projects" || search.trim() !== "";
+  const filtersActive = lens !== "all" || category !== "All categories" || search.trim() !== "";
+
+  const navItems: [string, string][] = [
+    ["journey", "Journey"],
+    ["visibility", "Search visibility"],
+    ["projects", "Projects"],
+    ["video", "Video"],
+    ["experience", "Experience"],
+  ];
 
   return (
     <div className="page">
@@ -432,20 +585,14 @@ export default function App() {
         <span style={{ width: scrollProgress + "%" }} />
       </div>
       <nav className="nav" aria-label="Main navigation">
-        <a className="brand" href="#top">
+        <a className="brand" href="#top" aria-label="Ibrahim Khalil Ullah, back to top">
           <span className="brandMark" aria-hidden="true">
             IK
           </span>
-          <span>Ibrahim Khalil Ullah</span>
+          <span className="brandName">Ibrahim Khalil Ullah</span>
         </a>
         <div className="navLinks">
-          {[
-            ["skills", "Skills"],
-            ["explore", "How to explore"],
-            ["projects", "Projects"],
-            ["experience", "Experience"],
-            ["services", "What I bring"],
-          ].map(([id, label]) => (
+          {navItems.map(([id, label]) => (
             <a
               key={id}
               href={"#" + id}
@@ -462,321 +609,533 @@ export default function App() {
       </nav>
 
       <header className="hero" id="top">
-        <div className="heroGlow" aria-hidden="true" />
+        <div className="heroAura" aria-hidden="true" />
         <div className="heroInner">
           <div className="heroText">
-            <p className="availability">
-              <span className="pulse" aria-hidden="true" />
-              Available 24/7, I reply to messages quickly, at any time.
+            <p className="eyebrowGold">Full stack developer and SEO specialist</p>
+            <h1>
+              Ibrahim
+              <span>Khalil Ullah</span>
+            </h1>
+            <p className="heroPromise">I build complete products, then help them get found.</p>
+            <p className="heroIntro">
+              Engineering proof and marketing proof in one person. React, Next.js and TypeScript on the front, Node.js
+              and MongoDB behind it, and SEO, AIO, AEO and GEO bringing the right people to the door.
             </p>
-            <h1>I build web products people can use, and search engines can find.</h1>
-            <p className="role">Ibrahim Khalil Ullah, Full Stack Developer and SEO Specialist</p>
-            <p className="intro">
-              React and TypeScript on the front, Node.js, Express and MongoDB on the back, and SEO, outreach and paid
-              media bringing the right people to the door. Based in Cumilla, Bangladesh, working remotely with teams
-              anywhere.
+            <p className="heroCurrent">
+              Currently part time SEO Specialist at WishCare. Cumilla, Bangladesh, working remotely. Field experience
+              since September 2020.
             </p>
             <div className="heroActions">
               <a className="primaryButton" href="#projects">
-                Explore 10 live projects
+                View 11 live projects
               </a>
-              <a className="ghostButton" href={linkedinUrl} target="_blank" rel="noreferrer">
-                LinkedIn
-              </a>
-              <a className="ghostButton" href={githubUrl} target="_blank" rel="noreferrer">
-                GitHub
+              <a className="quietButton" href="#contact">
+                Contact me
               </a>
             </div>
-            <div className="stats" aria-label="Highlights">
+            <dl className="heroStats" aria-label="Proof points">
               <div>
-                <strong>10</strong>
-                <span>live projects with code</span>
+                <dt>11</dt>
+                <dd>live projects with code</dd>
               </div>
               <div>
-                <strong>2020</strong>
-                <span>in SEO and outreach since</span>
+                <dt>5+ years</dt>
+                <dd>in SEO, outreach and digital marketing</dd>
               </div>
               <div>
-                <strong>4</strong>
-                <span>roles across product and growth</span>
+                <dt>2020</dt>
+                <dd>B.Sc. Computer Science and Engineering</dd>
               </div>
-              <div>
-                <strong>Remote</strong>
-                <span>worldwide, based in Bangladesh</span>
-              </div>
-            </div>
+            </dl>
           </div>
-          <div className="heroPhotoWrap">
-            <img className="heroPhoto" src="/avatar.jpg" alt="Portrait of Ibrahim Khalil Ullah" />
-            <div className="photoCard">
-              <strong>Engineering meets growth</strong>
-              <span>Full stack builds with SEO and tracking planned in from the first commit.</span>
+          <div className="heroPortrait">
+            <div className="portraitFrame">
+              <img
+                src="/avatar.jpg"
+                alt="Portrait of Ibrahim Khalil Ullah, full stack developer and SEO specialist"
+                width="560"
+                height="560"
+              />
+              <p className="portraitCaption">Calm confidence, clear proof, fast replies.</p>
+            </div>
+            <p className="availabilityChip">
+              <span className="pulse" aria-hidden="true" />
+              Available 24/7, I reply to messages quickly, at any time.
+            </p>
+            <div className="heroChips" aria-label="Core strengths">
+              <span>SEO · AIO · AEO · GEO</span>
+              <span>Meta ads video creative</span>
             </div>
           </div>
         </div>
+        <a className="scrollCue" href="#journey">
+          <span aria-hidden="true">↓</span> Start the journey
+        </a>
       </header>
 
-      <main className="content">
-        <section id="skills" className="section">
-          <p className="eyebrow">Skills</p>
-          <h2>One stack for building, one mindset for growth</h2>
-          <p className="sectionLead">
-            Most developers ship the product and hope people find it. Most marketers promote a product they cannot
-            improve. I work on both sides, so the build and the growth plan agree with each other.
-          </p>
-          <div className="skillGrid">
-            {skillGroups.map((group) => (
-              <article key={group.title} className="skillCard">
-                <h3>{group.title}</h3>
-                <p>{group.note}</p>
-                <div className="tags">
-                  {group.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="explore" className="section explore">
-          <p className="eyebrow">For employers</p>
-          <h2>How to explore this showcase</h2>
-          <p className="sectionLead">
-            Five quick steps take you from a first look to the code behind the work, so you can judge the craft for
-            yourself.
-          </p>
-          <ol className="exploreSteps">
-            <li>
-              <h3>Start with the projects</h3>
-              <p>
-                Use the category chips or the search box just below to narrow ten live projects to the kind of work you
-                are hiring for.
-              </p>
-            </li>
-            <li>
-              <h3>Open a live demo</h3>
-              <p>
-                Choose Live demo on any card and try the working product in a new tab. Every project uses clearly
-                labelled sample data.
-              </p>
-            </li>
-            <li>
-              <h3>Read the code</h3>
-              <p>Choose View code to open the repository and see how the project is structured and typed.</p>
-            </li>
-            <li>
-              <h3>Check the details</h3>
-              <p>
-                Choose Details for the key features, the stack and what that project proves, without leaving this page.
-              </p>
-            </li>
-            <li>
-              <h3>Meet the person behind it</h3>
-              <p>
-                Read the experience timeline, then use the contact section to copy the email address or open LinkedIn
-                and GitHub.
-              </p>
-            </li>
-          </ol>
-          <a className="primaryButton exploreCta" href="#projects">
-            Explore the projects
-          </a>
-        </section>
-
-        <section id="projects" className="section">
-          <p className="eyebrow">Featured work</p>
-          <h2>Ten working projects, every one live</h2>
-          <p className="sectionLead">
-            Portfolio projects built in December 2026 with sample data, presented honestly and built properly. Open any
-            live demo, read the code, and judge the craft for yourself.
-          </p>
-
-          <div className="toolbar">
-            <div className="chips" role="group" aria-label="Project categories">
-              {categories.map((c) => (
+      <main>
+        <section id="journey" className="section creamSection" aria-labelledby="journeyTitle">
+          <div className="sectionInner">
+            <p className="eyebrow">Customer journey</p>
+            <h2 id="journeyTitle">Made for hiring managers and clients who decide with proof</h2>
+            <p className="sectionLead">
+              This site is for busy people choosing one person who can build the product and grow it. Tap each step to
+              see what you will find and what to do next.
+            </p>
+            <div className="journeyTrack" role="tablist" aria-label="Visitor journey steps">
+              <span className="journeyLine" aria-hidden="true">
+                <span style={{ width: (journeyStep / (journey.length - 1)) * 100 + "%" }} />
+              </span>
+              {journey.map((step, index) => (
                 <button
-                  key={c}
+                  key={step.title}
                   type="button"
-                  aria-pressed={category === c}
-                  className={category === c ? "chip active" : "chip"}
-                  onClick={() => setCategory(c)}
+                  role="tab"
+                  aria-selected={journeyStep === index}
+                  className={journeyStep === index ? "journeyStep active" : "journeyStep"}
+                  onClick={() => setJourneyStep(index)}
                 >
-                  {c}
+                  <span className="journeyDot" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span className="journeyLabel">{step.title}</span>
                 </button>
               ))}
             </div>
-            <input
-              id="projectSearch"
-              className="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search projects or stack"
-              aria-label="Search projects"
-            />
+            <article className="journeyCard revealTarget" aria-live="polite">
+              <p className="journeyCount">
+                Step {journeyStep + 1} of {journey.length}
+              </p>
+              <h3>{journey[journeyStep].title}</h3>
+              <p>
+                <strong>What you see.</strong> {journey[journeyStep].sees}
+              </p>
+              <p>
+                <strong>What you do.</strong> {journey[journeyStep].does}
+              </p>
+              <div className="journeyNav">
+                <button
+                  type="button"
+                  className="quietButton dark"
+                  disabled={journeyStep === 0}
+                  onClick={() => setJourneyStep((value) => Math.max(0, value - 1))}
+                >
+                  Previous step
+                </button>
+                {journeyStep < journey.length - 1 ? (
+                  <button
+                    type="button"
+                    className="primaryButton small"
+                    onClick={() => setJourneyStep((value) => Math.min(journey.length - 1, value + 1))}
+                  >
+                    Next step
+                  </button>
+                ) : (
+                  <a className="primaryButton small" href="#contact">
+                    Go to contact
+                  </a>
+                )}
+              </div>
+            </article>
           </div>
+        </section>
 
-          <div className="resultRow">
-            <p className="resultCount" aria-live="polite">
-              Showing {shown.length} of {projects.length} projects, featured projects first. Press <kbd>/</kbd> to
-              search.
+        <section id="visibility" className="section darkSection" aria-labelledby="visibilityTitle">
+          <div className="sectionInner">
+            <p className="eyebrowGold">Search visibility</p>
+            <h2 id="visibilityTitle">SEO, AIO, AEO and GEO, one calm system</h2>
+            <p className="sectionLead light">
+              People no longer search in one place. They Google, they ask, and they read generated answers. I work
+              across all four so your brand is present wherever the decision starts. Choose one to see how.
             </p>
-            {filtersActive && (
-              <button type="button" className="clearFilters" onClick={clearFilters}>
-                Clear search and filters
-              </button>
-            )}
-          </div>
-
-          {shown.length === 0 ? (
-            <div className="empty">
-              <p>No projects match this search. Try a different word or category, or start again with every project.</p>
-              <button type="button" className="primaryButton small" onClick={clearFilters}>
-                Show all projects
-              </button>
+            <div className="visibilityTabs" role="tablist" aria-label="Search visibility disciplines">
+              {visibility.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={visibilityTab === item.id}
+                  className={visibilityTab === item.id ? "visibilityTab active" : "visibilityTab"}
+                  onClick={() => setVisibilityTab(item.id)}
+                >
+                  <strong>{item.short}</strong>
+                  <span>{item.title}</span>
+                </button>
+              ))}
             </div>
-          ) : (
-            <div className="grid">
-              {shown.map((p) => (
-                <article key={p.name} className="card">
-                  <div className="cardTop">
-                    <div className="cardTopRow">
-                      <span className="cardCategory">{p.category}</span>
-                      {p.featured ? <span className="featuredBadge">Featured</span> : null}
-                    </div>
-                    <strong>{p.name}</strong>
-                  </div>
-                  <div className="cardBody">
-                    <p>{p.summary}</p>
-                    <ul>
-                      {p.features.slice(0, 3).map((f) => (
-                        <li key={f}>{f}</li>
-                      ))}
-                    </ul>
-                    <div className="tags">
-                      {p.stack.map((s) => (
-                        <span key={s}>{s}</span>
-                      ))}
-                    </div>
-                    <div className="cardActions">
-                      <a className="primaryButton small" href={p.liveUrl} target="_blank" rel="noreferrer">
-                        Live demo
+            <article className="visibilityCard" aria-live="polite">
+              <div>
+                <p className="visibilityShort" aria-hidden="true">
+                  {activeVisibility.short}
+                </p>
+                <h3>{activeVisibility.title}</h3>
+                <p className="visibilityLine">{activeVisibility.line}</p>
+                <p className="visibilityProof">
+                  <strong>Proof.</strong> {activeVisibility.proof}
+                </p>
+              </div>
+              <div>
+                <h4>How I work it</h4>
+                <ul className="checkList">
+                  {activeVisibility.work.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <a className="textLink" href="#projects">
+                  See the tools behind this work
+                </a>
+              </div>
+            </article>
+            <div className="visibilityStrip" aria-label="All four disciplines together">
+              {visibility.map((item) => (
+                <span key={item.id}>
+                  <strong>{item.short}</strong> {item.line}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section creamSection" aria-labelledby="projectsTitle">
+          <div className="sectionInner">
+            <p className="eyebrow">Featured work</p>
+            <h2 id="projectsTitle">Eleven working projects, every one live</h2>
+            <p className="sectionLead">
+              Portfolio projects built in December 2026 with sample data, presented honestly and built properly. Open
+              any live demo, read the code, and judge the craft for yourself.
+            </p>
+
+            <div className="lensBar" role="group" aria-label="Choose how to view the work">
+              {lensOptions.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={lens === option.id}
+                  className={lens === option.id ? "lensButton active" : "lensButton"}
+                  onClick={() => setLens(option.id)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            <p className="lensNote" aria-live="polite">
+              {activeLens.note}
+            </p>
+
+            <div className="toolbar">
+              <div className="chips" role="group" aria-label="Project categories">
+                {categories.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={category === c}
+                    className={category === c ? "chip active" : "chip"}
+                    onClick={() => setCategory(c)}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+              <label className="searchWrap">
+                <span>Search projects</span>
+                <input
+                  id="projectSearch"
+                  className="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Try Next.js, booking or SEO"
+                />
+              </label>
+            </div>
+
+            <div className="resultRow">
+              <p className="resultCount" aria-live="polite">
+                Showing {shown.length} of {projects.length} projects, featured projects first. Press <kbd>/</kbd> to
+                search.
+              </p>
+              {filtersActive && (
+                <button type="button" className="clearFilters" onClick={clearFilters}>
+                  Clear lens, search and filters
+                </button>
+              )}
+            </div>
+
+            {shown.length === 0 ? (
+              <div className="empty">
+                {lens === "video" ? (
+                  <>
+                    <h3>Video creative lives in its own section</h3>
+                    <p>
+                      Client video work is not listed as software projects. See the craft process and request full
+                      samples privately.
+                    </p>
+                    <div className="emptyActions">
+                      <a className="primaryButton small" href="#video">
+                        See video creative
                       </a>
-                      <a className="ghostButton small" href={p.githubUrl} target="_blank" rel="noreferrer">
-                        View code
-                      </a>
-                      <button
-                        type="button"
-                        className="detailButton"
-                        onClick={(event) => openDetails(p, event.currentTarget)}
-                      >
-                        Details
+                      <button type="button" className="quietButton dark" onClick={clearFilters}>
+                        Show all projects
                       </button>
                     </div>
-                  </div>
+                  </>
+                ) : (
+                  <>
+                    <h3>No projects match this view</h3>
+                    <p>Try a different word, lens or category, or start again with every project.</p>
+                    <button type="button" className="primaryButton small" onClick={clearFilters}>
+                      Show all projects
+                    </button>
+                  </>
+                )}
+              </div>
+            ) : (
+              <div className="grid">
+                {shown.map((p) => (
+                  <article key={p.name} className="card revealTarget">
+                    <div className="cardPreview" aria-hidden="true">
+                      <span className="previewDot" />
+                      <span className="previewLine gold" />
+                      <span className="previewLine cream" />
+                      {p.featured ? <span className="featuredBadge">Featured</span> : null}
+                    </div>
+                    <div className="cardBody">
+                      <p className="cardCategory">{p.category}</p>
+                      <h3>{p.name}</h3>
+                      <p>{p.summary}</p>
+                      <ul>
+                        {p.features.slice(0, 3).map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                      <div className="tags">
+                        {p.stack.map((s) => (
+                          <span key={s}>{s}</span>
+                        ))}
+                      </div>
+                      <div className="cardActions">
+                        <a className="primaryButton small" href={p.liveUrl} target="_blank" rel="noreferrer">
+                          Live demo
+                        </a>
+                        <a className="quietButton dark small" href={p.githubUrl} target="_blank" rel="noreferrer">
+                          View code
+                        </a>
+                        <button
+                          type="button"
+                          className="detailButton"
+                          onClick={(event) => openDetails(p, event.currentTarget)}
+                        >
+                          Details
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section id="video" className="section darkSection" aria-labelledby="videoTitle">
+          <div className="sectionInner">
+            <p className="eyebrowGold">Video creative</p>
+            <h2 id="videoTitle">Meta ads video that feels human first</h2>
+            <p className="sectionLead light">
+              Emotional Bengali storytelling for local healthcare clinic clients, built for vertical feeds. A clear
+              hook, a story people recognise, scene by scene sound design, and an end card that tells the viewer exactly
+              what to do next.
+            </p>
+            <div className="videoLayout">
+              <div className="phoneFrames" aria-label="Illustrative frames from the video craft process">
+                <figure className="phoneFrame frameHook">
+                  <span className="frameTime">0 to 3 seconds</span>
+                  <figcaption>
+                    <strong>The hook</strong>
+                    <span>One line. One feeling. The scroll stops.</span>
+                  </figcaption>
+                </figure>
+                <figure className="phoneFrame frameStory">
+                  <span className="frameTime">The story</span>
+                  <figcaption>
+                    <strong>A patient journey</strong>
+                    <span>Quiet scenes, honest emotion, no noise.</span>
+                  </figcaption>
+                </figure>
+                <figure className="phoneFrame frameEnd">
+                  <span className="frameTime">End card</span>
+                  <figcaption>
+                    <strong>Name and next step</strong>
+                    <span>Clear, calm, easy to remember.</span>
+                  </figcaption>
+                </figure>
+              </div>
+              <div>
+                <ol className="craftList">
+                  {videoCraft.map((item, index) => (
+                    <li key={item.step} className="revealTarget">
+                      <span className="craftNumber" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <div>
+                        <h3>
+                          {item.step} <span>{item.time}</span>
+                        </h3>
+                        <p>{item.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p className="videoNote">
+                  The frames above illustrate the process. Full client samples are shared privately on request, so
+                  client work stays protected.
+                </p>
+                <a
+                  className="primaryButton"
+                  href={`mailto:${email}?subject=${encodeURIComponent("Video creative samples request")}`}
+                >
+                  Request video samples
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="section creamSection" aria-labelledby="experienceTitle">
+          <div className="sectionInner splitSection">
+            <div>
+              <p className="eyebrow">Experience</p>
+              <h2 id="experienceTitle">The road so far, dates in the open</h2>
+              <p className="sectionLead">
+                Field experience in SEO, outreach and digital marketing since September 2020, full stack product work
+                with a New York remote team, and a computer science degree underneath it all.
+              </p>
+              <a className="quietButton dark" href={linkedinUrl} target="_blank" rel="noreferrer">
+                See LinkedIn profile
+              </a>
+            </div>
+            <div className="timeline">
+              {timeline.map((item) => (
+                <article key={`${item.role}-${item.period}`} className="timelineItem revealTarget">
+                  <span className="timelineDot" aria-hidden="true" />
+                  <p className="timelinePeriod">{item.period}</p>
+                  <h3>{item.role}</h3>
+                  <p className="timelinePlace">{item.place}</p>
+                  <p className="timelineDetail">{item.detail}</p>
                 </article>
               ))}
             </div>
-          )}
-        </section>
-
-        <section id="experience" className="section">
-          <p className="eyebrow">Experience</p>
-          <h2>The road so far</h2>
-          <p className="sectionLead">
-            Field experience in SEO, outreach and digital marketing since September 2020, full stack product work with a
-            New York remote team, and a computer science degree underneath it all.
-          </p>
-          <div className="timeline">
-            {timeline.map((item) => (
-              <article key={`${item.role}-${item.period}`} className="timelineItem">
-                <div className="timelineDot" aria-hidden="true" />
-                <p className="timelinePeriod">{item.period}</p>
-                <h3>{item.role}</h3>
-                <p className="timelinePlace">{item.place}</p>
-                <p className="timelineDetail">{item.detail}</p>
-              </article>
-            ))}
           </div>
         </section>
 
-        <section id="services" className="section">
-          <p className="eyebrow">What I bring</p>
-          <h2>Why teams hire the bridge, not just the builder</h2>
-          <div className="serviceGrid">
-            {services.map((service, index) => (
-              <article key={service.title} className="serviceCard">
-                <span className="serviceNumber" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <h3>{service.title}</h3>
-                <p>{service.detail}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="contact" className="contact">
-          <p className="eyebrow">Contact</p>
-          <h2>Let us build something people can find</h2>
-          <p className="sectionLead">
-            Open to full stack developer and SEO specialist roles, remote worldwide. Available 24/7, I reply to messages
-            quickly, at any time.
-          </p>
-          <div className="contactGrid">
-            <div className="contactCard">
-              <span>Email</span>
-              <strong>{email}</strong>
-              <div className="contactActions">
-                <a className="primaryButton small" href={`mailto:${email}`}>
-                  Write an email
-                </a>
-                <button type="button" className="ghostButton small" onClick={copyEmail}>
-                  {copied ? "Copied" : "Copy email"}
+        <section id="skills" className="section lightSection" aria-labelledby="skillsTitle">
+          <div className="sectionInner">
+            <p className="eyebrow">Skills and credibility</p>
+            <h2 id="skillsTitle">Explore the skill set, one area at a time</h2>
+            <p className="sectionLead">
+              No invented percentage bars. Choose an area, read what sits inside it, then check the certificates and
+              live proof behind the claim.
+            </p>
+            <div className="skillTabs" role="tablist" aria-label="Skill areas">
+              {skillGroups.map((group, index) => (
+                <button
+                  key={group.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={skillTab === index}
+                  className={skillTab === index ? "skillTab active" : "skillTab"}
+                  onClick={() => setSkillTab(index)}
+                >
+                  {group.title}
                 </button>
-              </div>
-              <p className="copyStatus" role="status" aria-live="polite">
-                {copied
-                  ? "Email address copied. Paste it wherever you write your message."
-                  : copyFailed
-                    ? "Copy was blocked by the browser. Select the email address above and copy it manually."
-                    : ""}
-              </p>
+              ))}
             </div>
-            <a className="contactCard linkCard" href={linkedinUrl} target="_blank" rel="noreferrer">
-              <span>LinkedIn</span>
-              <strong>ibrahim-khalil-ullah</strong>
-              <p>Experience, roles and a direct message away.</p>
-            </a>
-            <a className="contactCard linkCard" href={githubUrl} target="_blank" rel="noreferrer">
-              <span>GitHub</span>
-              <strong>ibrahimkhalilullah0007</strong>
-              <p>All ten projects with code, ready to read.</p>
-            </a>
-            <div className="contactCard">
-              <span>Location</span>
-              <strong>Cumilla, Bangladesh</strong>
-              <p>Working remotely with teams anywhere in the world.</p>
+            <article className="skillPanel" aria-live="polite">
+              <div>
+                <h3>{skillGroups[skillTab].title}</h3>
+                <p>{skillGroups[skillTab].note}</p>
+              </div>
+              <div className="tags large">
+                {skillGroups[skillTab].skills.map((skill) => (
+                  <span key={skill}>{skill}</span>
+                ))}
+              </div>
+            </article>
+            <div className="certBlock">
+              <h3>Certificates held</h3>
+              <ul className="certList">
+                {certificates.map((cert) => (
+                  <li key={cert}>{cert}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section contactSection" aria-labelledby="contactTitle">
+          <div className="sectionInner">
+            <p className="eyebrowGold">Contact</p>
+            <h2 id="contactTitle">Let us build something people can find</h2>
+            <p className="sectionLead light">
+              Open to full stack developer, SEO specialist and growth roles, remote worldwide from Bangladesh. Available
+              24/7, I reply to messages quickly, at any time.
+            </p>
+            <div className="contactGrid">
+              <div className="contactCard revealTarget">
+                <span>Email</span>
+                <strong>{email}</strong>
+                <div className="contactActions">
+                  <a className="primaryButton small" href={`mailto:${email}`}>
+                    Write an email
+                  </a>
+                  <button type="button" className="quietButton small" onClick={copyEmail}>
+                    {copied ? "Copied" : "Copy email"}
+                  </button>
+                </div>
+                <p className="copyStatus" role="status" aria-live="polite">
+                  {copied
+                    ? "Email address copied. Paste it wherever you write your message."
+                    : copyFailed
+                      ? "Copy was blocked by the browser. Select the email address above and copy it manually."
+                      : ""}
+                </p>
+              </div>
+              <a className="contactCard linkCard revealTarget" href={linkedinUrl} target="_blank" rel="noreferrer">
+                <span>LinkedIn</span>
+                <strong>ibrahim-khalil-ullah</strong>
+                <p>Experience, roles and a direct message away.</p>
+              </a>
+              <a className="contactCard linkCard revealTarget" href={githubUrl} target="_blank" rel="noreferrer">
+                <span>GitHub</span>
+                <strong>ibrahimkhalilullah0007</strong>
+                <p>All eleven projects with code, ready to read.</p>
+              </a>
+              <div className="contactCard revealTarget">
+                <span>Location</span>
+                <strong>Cumilla, Bangladesh</strong>
+                <p>Working remotely with teams anywhere in the world.</p>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="footer">
-        <p>Ibrahim Khalil Ullah, Full Stack Developer and SEO Specialist.</p>
         <p>
-          <a href="#top">Back to top</a>
+          <strong>Ibrahim Khalil Ullah</strong> · Full stack developer and SEO specialist · Cumilla, Bangladesh
         </p>
-        <p>
+        <nav aria-label="Footer navigation">
+          <a href="#top">Back to top</a>
           <a href="#projects">Projects</a>
-          <span aria-hidden="true"> · </span>
+          <a href="#video">Video</a>
           <a href={githubUrl} target="_blank" rel="noreferrer">
             GitHub
           </a>
-          <span aria-hidden="true"> · </span>
           <a href={linkedinUrl} target="_blank" rel="noreferrer">
             LinkedIn
           </a>
+        </nav>
+        <p className="footerNote">
+          Portfolio projects built in December 2026 with sample data labelled as sample. No client results are claimed.
         </p>
       </footer>
 
@@ -793,33 +1152,29 @@ export default function App() {
             <button type="button" className="modalClose" onClick={closeDetails} aria-label="Close details">
               ×
             </button>
-            <div className="modalTop">
-              <span className="cardCategory">{selected.category}</span>
-              <h2>{selected.name}</h2>
+            <p className="cardCategory">{selected.category}</p>
+            <h2>{selected.name}</h2>
+            <p>{selected.summary}</p>
+            <h3>Key features</h3>
+            <ul>
+              {selected.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+            <h3>What it proves</h3>
+            <p>{selected.proves}</p>
+            <div className="tags">
+              {selected.stack.map((s) => (
+                <span key={s}>{s}</span>
+              ))}
             </div>
-            <div className="modalBody">
-              <p>{selected.summary}</p>
-              <h3>Key features</h3>
-              <ul>
-                {selected.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              <h3>What it proves</h3>
-              <p>{selected.proves}</p>
-              <div className="tags">
-                {selected.stack.map((s) => (
-                  <span key={s}>{s}</span>
-                ))}
-              </div>
-              <div className="cardActions">
-                <a className="primaryButton small" href={selected.liveUrl} target="_blank" rel="noreferrer">
-                  Open live demo
-                </a>
-                <a className="ghostButton small" href={selected.githubUrl} target="_blank" rel="noreferrer">
-                  Read the code
-                </a>
-              </div>
+            <div className="cardActions">
+              <a className="primaryButton small" href={selected.liveUrl} target="_blank" rel="noreferrer">
+                Open live demo
+              </a>
+              <a className="quietButton dark small" href={selected.githubUrl} target="_blank" rel="noreferrer">
+                Read the code
+              </a>
             </div>
           </div>
         </div>
