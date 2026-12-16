@@ -153,7 +153,7 @@ const projects: Project[] = [
       "A tracker for job applications with a six stage pipeline, next steps, search, filters and simple conversion statistics.",
     features: [
       "Six stage pipeline from applied to offer",
-      "Next step tracking for every application",
+      "Next stage tracking for every application",
       "Search and status filters",
       "Conversion statistics cards",
     ],
@@ -287,34 +287,96 @@ const visibility = [
 
 const journey = [
   {
-    title: "Arrive and orient",
-    sees: "You see who I am, what I build and why it is credible, in ten seconds.",
-    does: "Read the hero, then choose projects or contact.",
+    title: "Awareness",
+    intent: "Informational intent. The customer has a problem and searches for answers, not brands yet.",
+    content: "Guides, explainers and answer first articles that name the problem clearly.",
+    action:
+      "SEO earns the ranking, AEO wins the direct answer, and GEO earns the citation inside generated answers, so the brand is present at the first question.",
   },
   {
-    title: "Choose your lens",
-    sees: "SEO and growth, development or video creative, each with its own proof.",
-    does: "Tap a lens and watch the project list respond at once.",
+    title: "Consideration",
+    intent: "Commercial investigation intent. The customer compares options, prices and proof.",
+    content: "Comparison pages, service pages, case style proof and clear topic clusters.",
+    action:
+      "Topic clusters cover the subject completely, AIO keeps facts consistent for AI systems, and outreach builds the authority signals that move a brand onto the shortlist.",
   },
   {
-    title: "Scan the proof",
-    sees: "Eleven live projects with category, stack and a plain proof line on every card.",
-    does: "Filter, search, then open a live demo and its code side by side.",
+    title: "Decision",
+    intent: "Transactional intent. The customer is ready to buy, book or contact, and wants the fastest safe route.",
+    content: "Product and booking pages with clear pricing, trust signals and one main action.",
+    action:
+      "Technical SEO keeps pages fast and indexable, schema clarifies offers, and conversion tracking measures the delivered result, not only the click.",
   },
   {
-    title: "Inspect deeply",
-    sees: "Features, honest sample data labels and what each project proves.",
-    does: "Open details without losing your place on the page.",
+    title: "Retention",
+    intent: "Navigational and loyalty intent. The customer returns, searches the brand by name and recommends it.",
+    content: "Help content, updates, reviews and community proof that reward returning visitors.",
+    action:
+      "Consistent entity information, fresh content and honest reporting keep the brand citable, findable and trusted after the first sale.",
+  },
+];
+
+const eeat = [
+  {
+    letter: "E",
+    title: "Experience",
+    line: "Real work, done first hand, over real years.",
+    proof:
+      "Field experience since September 2020: Giant Marketer outreach 2020 to 2021, Prayers Connect full stack work 2024 to 2025, Growthx LLC Senior SEO Specialist March to August 2025, WishCare part time SEO Specialist 2026 to present.",
   },
   {
-    title: "Verify the person",
-    sees: "Roles with visible dates from 2020 to today, degree and certificates.",
-    does: "Check the timeline against the work you just opened.",
+    letter: "E",
+    title: "Expertise",
+    line: "Skill you can inspect, not only claim.",
+    proof:
+      "Eleven live projects with public code, including the AI SEO Content Assistant, plus certificates in Google Analytics, Google Ads Search and HubSpot AEO, Content Marketing and Social Media.",
   },
   {
-    title: "Decide and contact",
-    sees: "One email, LinkedIn and GitHub, with a clear availability line.",
-    does: "Copy the email or write directly. One tap, confirmed in place.",
+    letter: "A",
+    title: "Authoritativeness",
+    line: "Other trusted places point to the same person.",
+    proof:
+      "Outreach and link building practice since 2020, with consistent LinkedIn, GitHub and portfolio profiles carrying the same name, role and proof.",
+  },
+  {
+    letter: "T",
+    title: "Trustworthiness",
+    line: "Honest labels, real contact, no invented numbers.",
+    proof:
+      "Sample data labelled as sample on every project, role dates in the open, a real email address, and no invented metrics, testimonials or client results anywhere on this site.",
+  },
+];
+
+const topicClusters = [
+  {
+    title: "Full stack development proof",
+    intent: "Employers checking whether he can build complete products.",
+    href: "#projects",
+    linkLabel: "Open the project proof",
+  },
+  {
+    title: "AI and LLM work",
+    intent: "Teams hiring for AI product features who want proof, not buzzwords.",
+    href: "#projects",
+    linkLabel: "See the AI SEO Content Assistant",
+  },
+  {
+    title: "SEO and growth expertise",
+    intent: "Marketing leads checking whether the growth claims have substance.",
+    href: "#visibility",
+    linkLabel: "Read the visibility system",
+  },
+  {
+    title: "Experience and credibility",
+    intent: "Anyone verifying the person behind the projects.",
+    href: "#experience",
+    linkLabel: "Check dates and roles",
+  },
+  {
+    title: "Contact and conversion",
+    intent: "A convinced visitor who wants the fastest route to talk.",
+    href: "#contact",
+    linkLabel: "Go to contact",
   },
 ];
 
@@ -678,12 +740,13 @@ export default function App() {
         <section id="journey" className="section creamSection" aria-labelledby="journeyTitle">
           <div className="sectionInner">
             <p className="eyebrow">Customer journey</p>
-            <h2 id="journeyTitle">Made for hiring managers and clients who decide with proof</h2>
+            <h2 id="journeyTitle">The SEO customer journey, stage by stage</h2>
             <p className="sectionLead">
-              This site is for busy people choosing one person who can build the product and grow it. Tap each step to
-              see what you will find and what to do next.
+              A customer does not arrive ready to buy. They move through awareness, consideration, decision and
+              retention, and the search intent changes at every stage. Tap each stage to see the intent, the content
+              that answers it, and what I do across SEO, AIO, AEO and GEO.
             </p>
-            <div className="journeyTrack" role="tablist" aria-label="Visitor journey steps">
+            <div className="journeyTrack" role="tablist" aria-label="SEO customer journey stages">
               <span className="journeyLine" aria-hidden="true">
                 <span style={{ width: (journeyStep / (journey.length - 1)) * 100 + "%" }} />
               </span>
@@ -705,14 +768,17 @@ export default function App() {
             </div>
             <article className="journeyCard revealTarget" aria-live="polite">
               <p className="journeyCount">
-                Step {journeyStep + 1} of {journey.length}
+                Stage {journeyStep + 1} of {journey.length}
               </p>
               <h3>{journey[journeyStep].title}</h3>
               <p>
-                <strong>What you see.</strong> {journey[journeyStep].sees}
+                <strong>Search intent.</strong> {journey[journeyStep].intent}
               </p>
               <p>
-                <strong>What you do.</strong> {journey[journeyStep].does}
+                <strong>Content that answers it.</strong> {journey[journeyStep].content}
+              </p>
+              <p>
+                <strong>What I do.</strong> {journey[journeyStep].action}
               </p>
               <div className="journeyNav">
                 <button
@@ -721,7 +787,7 @@ export default function App() {
                   disabled={journeyStep === 0}
                   onClick={() => setJourneyStep((value) => Math.max(0, value - 1))}
                 >
-                  Previous step
+                  Previous stage
                 </button>
                 {journeyStep < journey.length - 1 ? (
                   <button
@@ -729,7 +795,7 @@ export default function App() {
                     className="primaryButton small"
                     onClick={() => setJourneyStep((value) => Math.min(journey.length - 1, value + 1))}
                   >
-                    Next step
+                    Next stage
                   </button>
                 ) : (
                   <a className="primaryButton small" href="#contact">
@@ -793,6 +859,50 @@ export default function App() {
                   <strong>{item.short}</strong> {item.line}
                 </span>
               ))}
+
+              <div className="eeatBlock">
+                <p className="eyebrowGold">E-E-A-T</p>
+                <h3 className="eeatTitle">Experience, Expertise, Authoritativeness, Trustworthiness</h3>
+                <p className="sectionLead light">
+                  Google and AI answer systems judge content by E-E-A-T. Here is each signal, in plain words, tied to
+                  proof you can check on this page.
+                </p>
+                <div className="eeatGrid">
+                  {eeat.map((item) => (
+                    <article key={item.title} className="eeatCard revealTarget">
+                      <span className="eeatLetter" aria-hidden="true">
+                        {item.letter}
+                      </span>
+                      <h4>{item.title}</h4>
+                      <p className="eeatLine">{item.line}</p>
+                      <p className="eeatProof">{item.proof}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <div className="clusterBlock">
+                <p className="eyebrowGold">Topic clusters</p>
+                <h3 className="eeatTitle">This site is built as five topic clusters</h3>
+                <p className="sectionLead light">
+                  Each cluster has one pillar section, one search intent and internal links to its neighbours, so a
+                  visitor and a search engine both understand how the topics connect. That structure is the SEO
+                  thinking, applied to my own site.
+                </p>
+                <div className="clusterGrid">
+                  {topicClusters.map((cluster, index) => (
+                    <article key={cluster.title} className="clusterCard revealTarget">
+                      <span className="clusterNumber" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <h4>{cluster.title}</h4>
+                      <p>{cluster.intent}</p>
+                      <a className="textLink" href={cluster.href}>
+                        {cluster.linkLabel}
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>

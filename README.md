@@ -10,7 +10,7 @@ GitHub profile: https://github.com/ibrahimkhalilullah0007
 
 1. Opens with a hero that states his name, role, current WishCare work, location and proof points in ten seconds, with one clear main action and one quiet contact action.
 2. Explains SEO, AIO, AEO and GEO in plain language with an interactive explorer showing how he works across all four.
-3. Guides hiring managers and clients through a six step customer journey, from arrival to contact, with visible progress.
+3. Guides hiring managers and clients through a four stage SEO customer journey, from arrival to contact, with visible progress.
 4. Presents eleven live projects, including the AI SEO Content Assistant, each with a live demo, code link, features and a proof line.
 5. Lets visitors switch between all work, SEO and growth, development and video creative views, filter by category, search by stack, and reset from a clear empty state.
 6. Shows his Meta ads Bengali storytelling video creative craft, hook, story, scene by scene sound design and end card, with full client samples shared privately on request.
@@ -19,16 +19,16 @@ GitHub profile: https://github.com/ibrahimkhalilullah0007
 9. Confirms a copied email address in place, and explains the manual copy route when the browser blocks copying.
 10. Supports keyboard visitors with a skip link, visible focus, pressed and selected states on every control, and a details dialog that traps focus, closes with Escape and returns focus.
 
-## Customer journey
+## SEO customer journey and topic clusters
 
-For hiring managers and clients who decide with proof, the visit runs in six steps.
+The page maps the SEO customer journey in four stages, each with its search intent, the content type that answers it, and his action across SEO, AIO, AEO and GEO.
 
-1. Arrive and orient. Read the hero and decide in ten seconds, then choose projects or contact.
-2. Choose your lens. SEO and growth, development or video creative, each with its own proof.
-3. Scan the proof. Filter eleven live projects, then open a live demo and its code side by side.
-4. Inspect deeply. Open details for features, honest sample data labels and what each project proves.
-5. Verify the person. Check roles with visible dates, degree and certificates against the work.
-6. Decide and contact. Copy the email or write directly, with confirmation in place.
+1. Awareness. Informational intent, answered by guides and answer first articles.
+2. Consideration. Commercial investigation intent, answered by comparison pages, proof and topic clusters.
+3. Decision. Transactional intent, answered by product and booking pages with one main action.
+4. Retention. Navigational and loyalty intent, answered by help content, updates and honest reporting.
+
+E-E-A-T is shown explicitly: Experience, Expertise, Authoritativeness and Trustworthiness, each tied to true proof. The site is structured as five topic clusters with internal links: full stack development proof, AI and LLM work, SEO and growth expertise, experience and credibility, and contact and conversion.
 
 ## Honest note
 
