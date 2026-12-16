@@ -64,5 +64,5 @@ Added 16 December 2026 on the owner request.
 3. Segment landing pages under `/landing/` built for Google Ads and Meta Ads relevance, one conversion action, proof beside the form, segment preset.
 4. Lead funnel at `/start`: segment, goal and timeline, budget and contact, progress shown, inline errors, success state with next steps. Leads send through `/api/lead` when a free Resend key is set, otherwise one tap email and WhatsApp sending with the message written.
 5. Analytics through Google Tag Manager as the single container, GA4 and Meta Pixel as tags inside it, Microsoft Clarity direct, consent before anything loads. Events: page_view, view_content, form_start, form_step, generate_lead, contact_click, with segment and UTM and click ID attribution.
-6. Setup steps live in `ANALYTICS-SETUP.md`. Keyword, topic and customer journey mapping lives in `KEYWORD-TOPIC-MAP.md`. Environment names live in `.env.example`.
+6. The whole system is organised in `SYSTEM.md` under Measurement, Optimization and Customer Relationship Management, with the customer life cycle map. Setup steps live in `ANALYTICS-SETUP.md`. Keyword, topic and customer journey mapping lives in `KEYWORD-TOPIC-MAP.md`. Environment names live in `.env.example`.
 7. Quality checks: `npm run lint`, `npm run format:check`, `npm test`, `npm run build`.
