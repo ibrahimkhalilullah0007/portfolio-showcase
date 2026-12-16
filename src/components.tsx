@@ -8,6 +8,7 @@ import {
   saveConsent,
   track,
   trackContactClick,
+  trackLeadOnce,
 } from "./analytics";
 import { segmentOptions, type Segment } from "./content";
 
@@ -326,6 +327,7 @@ export function LeadForm({ presetSegment }: { presetSegment?: Segment }) {
       .join("\n");
 
   const submit = async () => {
+    if (status === "sending" || status === "sent") return;
     if (!validateStep()) return;
     setStatus("sending");
     const attribution = captureAttribution();
@@ -338,7 +340,7 @@ export function LeadForm({ presetSegment }: { presetSegment?: Segment }) {
       const result = (await response.json().catch(() => ({}))) as { delivered?: boolean };
       if (response.ok && result.delivered) {
         setStatus("sent");
-        track("generate_lead", {
+        trackLeadOnce({
           segment: lead.segment,
           goal: lead.goal,
           timeline: lead.timeline,
@@ -355,7 +357,8 @@ export function LeadForm({ presetSegment }: { presetSegment?: Segment }) {
   };
 
   const confirmFallback = (channel: string) => {
-    track("generate_lead", {
+    if (status === "sent") return;
+    trackLeadOnce({
       segment: lead.segment,
       goal: lead.goal,
       timeline: lead.timeline,

@@ -44,9 +44,26 @@ export function saveConsent(state: Exclude<ConsentState, "unset">) {
   }
 }
 
+export function analyticsDebugEnabled(): boolean {
+  if (import.meta.env.DEV) return true;
+  const params = new URLSearchParams(window.location.search);
+  return params.get("debug") === "1" || params.get("analytics_debug") === "1";
+}
+
+declare global {
+  interface Window {
+    __analyticsEvents?: DataLayerEvent[];
+  }
+}
+
 function pushEvent(event: DataLayerEvent) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(event);
+  if (analyticsDebugEnabled()) {
+    window.__analyticsEvents = window.__analyticsEvents || [];
+    window.__analyticsEvents.push(event);
+    console.info("[analytics]", event.event, { ...event });
+  }
 }
 
 let scriptsLoaded = false;
@@ -184,4 +201,22 @@ export function attributionParams(): Record<string, string> {
     if (value) clean[key] = value;
   }
   return clean;
+}
+
+// Conversion guard. A lead event fires once per submitted enquiry, never on
+// page load, never after failed validation, and never twice on refresh or
+// double submit. The key is stored for the session after first success.
+export function trackLeadOnce(params: DataLayerEvent): boolean {
+  const key = "lead-event-fired:" + String(params.segment || "") + ":" + String(params.method || "");
+  try {
+    if (window.sessionStorage.getItem(key)) {
+      if (analyticsDebugEnabled()) console.info("[analytics] duplicate generate_lead blocked", { ...params });
+      return false;
+    }
+    window.sessionStorage.setItem(key, "1");
+  } catch {
+    // Storage unavailable. The form level guard still prevents double submit.
+  }
+  track("generate_lead", params);
+  return true;
 }

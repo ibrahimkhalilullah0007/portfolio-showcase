@@ -44,3 +44,32 @@ Set these in Vercel, project settings, Environment Variables, then redeploy. Nam
 ## Attribution
 
 UTM parameters and the gclid and fbclid click IDs are captured on landing, kept for the session, and attached to funnel events and the lead submission. That gives segment, campaign and keyword level reporting in GA4, Google Ads and Meta once the IDs above are pasted in.
+
+## Event level debugging
+
+Add `?debug=1` to any page address, or run the site in development mode. Every dataLayer push then logs to the browser console as a structured `[analytics]` entry with the event name and all parameters, and collects in `window.__analyticsEvents` for inspection. Microsoft Clarity stays in the stack and receives the same event names plus a segment custom tag once consent is accepted and its project ID is set.
+
+Conversion safety rules built into the funnel:
+
+1. `generate_lead` fires only after a real success, an API delivery or a confirmed one tap email or WhatsApp send.
+2. It never fires on page load and never after failed validation.
+3. A session guard blocks duplicate lead events on refresh or double submit, and the submit button locks while sending.
+
+## Events verification checklist
+
+| Event | Trigger | Parameters | Verify in GTM preview | Verify in GA4 DebugView | Verify in Meta Events Manager | Verify in Clarity |
+| --- | --- | --- | --- | --- | --- | --- |
+| page_view | Every route load | page_path, page_title, UTM and click IDs | Custom event page_view in the preview timeline | page_view with page_location | PageView test event | Session recording page list |
+| view_content | Pillar, landing and article pages | content_type, content_category, segment | Custom event view_content | view_content with content_category | ViewContent with content category as segment | Custom tag segment on the session |
+| form_start | First funnel interaction | segment, attribution | Custom event form_start | form_start with segment | Custom event if mapped | Event filter form_start |
+| form_step | Each completed funnel step | segment, step_completed, goal, timeline | Custom event form_step | form_step with step_completed | Custom event if mapped | Event filter form_step |
+| generate_lead | Real funnel success only, once | segment, goal, timeline, budget, method, attribution | Custom event generate_lead, check it appears once | generate_lead marked as key event | Lead with segment, budget, timeline | Event filter generate_lead, segment tag |
+| contact_click | WhatsApp, email, phone clicks | channel, segment | Custom event contact_click | contact_click with channel | Contact standard event | Event filter contact_click |
+
+How to run the check, in order:
+
+1. Open the landing page with `?debug=1` plus test UTM values, for example `?debug=1&utm_source=test&utm_medium=cpc&utm_campaign=check&gclid=test123`.
+2. Accept measurement cookies, open the console, confirm page_view and view_content log with attribution attached.
+3. Complete the funnel with test details, confirm form_start, two form_step entries, then exactly one generate_lead.
+4. Refresh and resubmit, confirm the duplicate guard blocks a second generate_lead in the console.
+5. Repeat inside GTM preview, then GA4 DebugView, then Meta test events once the Pixel exists, then Clarity filters once its ID is set.

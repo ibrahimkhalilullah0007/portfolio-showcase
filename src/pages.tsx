@@ -467,7 +467,7 @@ export function PillarPage({ slug }: { slug: string }) {
           "@type": "Service",
           name: pillar.title,
           serviceType: pillar.keyword,
-          provider: { "@id": SITE_URL + "/#person" },
+          provider: { "@id": SITE_URL + "/#service" },
           areaServed: ["Bangladesh", "Remote clients worldwide"],
           url: SITE_URL + "/services/" + pillar.slug,
           description: pillar.answer,
@@ -636,7 +636,7 @@ export function LandingPage({ slug }: { slug: string }) {
       "@type": "Service",
       name: landing.title,
       serviceType: landing.keyword,
-      provider: { "@id": SITE_URL + "/#person" },
+      provider: { "@id": SITE_URL + "/#service" },
       url: SITE_URL + "/landing/" + landing.slug,
       description: landing.promise,
     };
